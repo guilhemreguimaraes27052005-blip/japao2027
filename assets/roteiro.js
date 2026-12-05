@@ -1,0 +1,190 @@
+/* Roteiro VIP Japão 2027 — fonte: Roteiro_VIP_Japao_2027 (PDF do cliente).
+   Editar aqui atualiza a home e a página do cronograma. */
+window.ROTEIRO = [
+  { stop:"Tóquio", date:"22/04", wd:"Quinta", city:"Chegada a Tóquio", sub:"Shibuya, Harajuku e Shinjuku",
+    route:["narita","tokyo"],
+    imgs:[{src:"shibuya",cap:"Shibuya · Cruzamento"},{src:"harajuku",cap:"Harajuku · Takeshita Street"}],
+    items:[["12h55","Chegada ao Aeroporto de Narita"],["15h00–17h00","Traslado privativo e check-in"],["17h00–18h00","Harajuku e Omotesando"],["18h15–19h30","Shibuya e Hachiko"],["20h00–21h30","Shinjuku e jantar"]],
+    hl:"Primeiro contato com a Tóquio contemporânea: moda, luzes e vida urbana.",
+    note:"Os horários podem mudar conforme imigração, bagagens e trânsito." },
+
+  { stop:"Yokohama", date:"23/04", wd:"Sexta", city:"Tóquio & Yokohama", sub:"Passeio a partir das 10h",
+    route:["tokyo","yokohama"],
+    imgs:[{src:"asakusa",cap:"Asakusa · Kaminarimon"},{src:"skytree",cap:"Tokyo Skytree"},{src:"yokohama",cap:"Yokohama · Chinatown"}],
+    items:[["10h00","Saída do hotel"],["10h30–11h45","Asakusa e Nakamise"],["12h00–13h00","Skytree: visita externa / Solamachi"],["13h30–15h15","Ginza e Palácio Imperial"],["16h00–17h30","Odaiba e orla da baía"],["18h30–20h30","Yokohama Chinatown: jantar e passeio"]],
+    hl:"Odaiba e Chinatown ficam para o fim da tarde e a noite.",
+    note:"" },
+
+  { stop:"Inuyama", date:"24/04", wd:"Sábado", city:"Inuyama & Minokamo", sub:"Evento cristão e encontro institucional",
+    route:["tokyo","inuyama","minokamo"],
+    imgs:[{src:"inuyama",cap:"Castelo de Inuyama"},{src:"cha",cap:"Cerimônia do chá"}],
+    items:[["06h00","Saída de Tóquio"],["10h30–12h00","Chegada estimada a Inuyama"],["A confirmar","Evento cristão com Gabriela Rocha"],["Após evento","Traslado para Minokamo"],["19h00–21h00","Jantar com o prefeito e atividade cultural"],["Após jantar","Pernoite no Marriott, Minokamo"]],
+    hl:"Experiência cultural: encontro com monge budista ou cerimônia do chá.",
+    note:"A escolha e o formato com o jantar dependem de confirmação." },
+
+  { stop:"Nagoya", date:"25/04", wd:"Domingo", city:"Nagoya", sub:"Compras premium e jantar Wagyu A5",
+    route:["minokamo","nagoya","minokamo"],
+    imgs:[{src:"nagoya-castelo",cap:"Castelo de Nagoya"},{src:"wagyu",cap:"Wagyu"}],
+    items:[["09h00","Saída do Marriott em Minokamo"],["10h00–11h00","Castelo de Nagoya"],["11h30–13h30","KOMEHYO Nagoya Honten, em Osu"],["13h30–14h30","Almoço"],["14h30–16h00","Osu Shopping Street e second-hand"],["16h30–18h30","Sakae, Oasis 21 e compras"],["19h00–21h00","Jantar especial com Wagyu A5"]],
+    hl:"KOMEHYO: relógios, bolsas, joias e artigos seminovos.",
+    note:"Retorno ao Marriott de Minokamo após o jantar." },
+
+  { stop:"Kyoto", date:"26/04", wd:"Segunda", city:"Kyoto", sub:"Templos, santuários e história japonesa",
+    route:["minokamo","kyoto","osaka"],
+    imgs:[{src:"fushimi",cap:"Fushimi Inari"},{src:"kiyomizu",cap:"Kiyomizu-dera"},{src:"kinkaku",cap:"Kinkaku-ji"}],
+    items:[["07h00","Saída de Minokamo"],["09h30–11h00","Fushimi Inari Taisha"],["11h30–13h30","Kiyomizu-dera e ruas históricas"],["13h30–14h30","Almoço tradicional"],["15h00–16h15","Kinkaku-ji, Pavilhão Dourado"],["17h00–18h00","Gion"],["À noite","Traslado e pernoite em Osaka"]],
+    hl:"Tradições xintoístas e budistas, arquitetura e história de Kyoto.",
+    note:"Os horários dependem do acesso e das caminhadas entre os templos." },
+
+  { stop:"Osaka", date:"27/04", wd:"Terça", city:"Osaka", sub:"Turismo, compras e lojas second-hand",
+    route:["osaka"],
+    imgs:[{src:"osaka-castelo",cap:"Castelo de Osaka"},{src:"shinsaibashi",cap:"Shinsaibashi"},{src:"dotonbori",cap:"Dotonbori"}],
+    items:[["09h00–10h30","Castelo de Osaka"],["11h00–12h00","Shinsekai e Tsūtenkaku"],["12h00–13h00","Almoço"],["13h30–15h30","Shinsaibashi: compras e marcas"],["15h30–17h30","Amerikamura e Orange Street: vintage"],["17h30–18h30","Second-hand e compras adicionais"],["18h30–20h30","Dotonbori, Namba e jantar"]],
+    hl:"Muitas lojas de roupas, tênis, acessórios, eletrônicos e usados.",
+    note:"2nd STREET, RAGTAG e lojas vintage, conforme localização e horário." },
+
+  { stop:"Fuji", date:"28/04", wd:"Quarta", city:"Monte Fuji", sub:"Kawaguchiko, Pagoda Chureito e Tóquio",
+    route:["osaka","fuji","tokyo"],
+    imgs:[{src:"fuji",cap:"Pagoda Chureito e Monte Fuji"},{src:"kawaguchiko",cap:"Lago Kawaguchiko"}],
+    items:[["05h30","Saída de Osaka"],["10h30–11h30","Chegada estimada à região do Fuji"],["11h30–12h45","Lago Kawaguchiko"],["12h45–13h45","Almoço"],["14h00–15h30","Parque Arakurayama / Pagoda Chureito"],["15h30–19h00","Traslado para Tóquio"],["Após check-in","Passeio noturno opcional: Akihabara ou outro"]],
+    hl:"O Fuji depende de visibilidade e clima; o dia tem um longo deslocamento.",
+    note:"" },
+
+  { stop:"Narita", date:"29/04", wd:"Quinta", city:"Retorno via Doha", sub:"Últimas horas em Tóquio e Aeroporto de Narita",
+    route:["tokyo","narita"],
+    imgs:[{src:"ueno",cap:"Ueno · Ameyoko"},{src:"narita",cap:"Aeroporto de Narita"}],
+    items:[["08h00–09h00","Café da manhã e check-out"],["09h00–11h30","Passeio a decidir com os pastores"],["11h30–12h00","Almoço rápido / últimas compras"],["12h00","Saída para Narita"],["Até 14h25","Chegada prevista ao aeroporto"],["17h25","Partida de Narita com destino a Doha"]],
+    hl:"29 de abril é feriado nacional no Japão: saída com margem de segurança.",
+    note:"A visita da manhã depende do local do hotel e do trânsito." }
+];
+
+/* Coordenadas (lon, lat) para o mapa da rota */
+window.PLACES = {
+  narita:{n:"Narita",c:[140.39,35.77]}, tokyo:{n:"Tóquio",c:[139.69,35.69]}, yokohama:{n:"Yokohama",c:[139.64,35.44]},
+  fuji:{n:"Fuji",c:[138.76,35.50]}, minokamo:{n:"Minokamo",c:[137.02,35.44]}, inuyama:{n:"Inuyama",c:[136.94,35.38]},
+  nagoya:{n:"Nagoya",c:[136.91,35.18]}, kyoto:{n:"Kyoto",c:[135.77,35.01]}, osaka:{n:"Osaka",c:[135.50,34.69]}
+};
+
+/* Créditos das fotos (Wikimedia Commons, licenças livres) */
+window.CREDITOS = [
+{
+"lugar": "Shibuya",
+"autor": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Celuici&action=edit&redl",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_May_2017_1.jpg"
+},
+{
+"lugar": "Harajuku",
+"autor": "Joe Mabel on Flickr as <a rel=\"nofollow\" clas",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Harajuku_-_Takeshita_Street_13_(15120530713).jpg"
+},
+{
+"lugar": "Asakusa",
+"autor": "Daderot",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Kaminarimon_(outer_gate),_Sensoji_Temple,_Akakusa,_Tokyo.jpg"
+},
+{
+"lugar": "Tokyo Skytree",
+"autor": "Basile Morin",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Asahi_Breweries_headquarters_building_with_the_Asahi_Flame_and_Skytree_at_blue_hour_with_full_moon,_Sumida-ku,_Tokyo,_Japan.jpg"
+},
+{
+"lugar": "Yokohama Chinatown",
+"autor": "Syced",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Yokohama_Chinatown_34.jpg"
+},
+{
+"lugar": "Castelo de Inuyama",
+"autor": "ThorstenS",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Castle_in_Inuyama.JPG"
+},
+{
+"lugar": "Cerimônia do chá",
+"autor": "Ermell",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Japan_tea_ceremony_1165.jpg"
+},
+{
+"lugar": "Castelo de Nagoya",
+"autor": "Base64 edit by <a href=\"https://en.wikipedia.",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Nagoya_Castle(Edit2).jpg"
+},
+{
+"lugar": "Wagyu",
+"autor": "H. Alexander Talbot",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:WagyuStripSteak_(8324549421).jpg"
+},
+{
+"lugar": "Fushimi Inari",
+"autor": "Marco Almbauer",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Torii,_Fushimi_Inari-Taisha.jpg"
+},
+{
+"lugar": "Kiyomizu-dera",
+"autor": "Martin Falbisoner",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg"
+},
+{
+"lugar": "Kinkaku-ji",
+"autor": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Jaycangel&action=edit&re",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG"
+},
+{
+"lugar": "Castelo de Osaka",
+"autor": "Syced",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Osaka_castle_7.jpg"
+},
+{
+"lugar": "Shinsaibashi",
+"autor": "Francisco Restivo from Por",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Shinsaibashi-suji_(4793145349).jpg"
+},
+{
+"lugar": "Dotonbori",
+"autor": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Sakai_Yayoi&action=edit&",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_yoru.jpg"
+},
+{
+"lugar": "Pagoda Chureito",
+"autor": "Dang Son",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:12-Chureito-pagoda-and-Mount-Fuji-Japan_(29677439878).jpg"
+},
+{
+"lugar": "Lago Kawaguchiko",
+"autor": "Marion & Christoph Aistleitner",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_452.JPG"
+},
+{
+"lugar": "Ameyoko, Ueno",
+"autor": "Stephen Kelly from San Fra",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Nighttime_Shoppers,_Ameyoko_Shopping_District,_Ueno_(53415747937).jpg"
+},
+{
+"lugar": "Aeroporto de Narita",
+"autor": "Ermell",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Narita_Boeing_747-400-20060531-RM-050612.jpg"
+},
+{
+"lugar": "Pagode Yasaka (abertura, editada em P&B)",
+"autor": "Basile Morin",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg"
+}
+];

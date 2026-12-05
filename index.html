@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japão 2027 Experiência VIP</title>
+<meta name="description" content="Japão 2027 · Experiência VIP. 22 a 29 de abril, 8 dias, 7 cidades, transporte privativo. Inscrições abertas.">
+<meta name="theme-color" content="#0b0c0c">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__appReady)document.documentElement.classList.add('fallback')},5000)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap&text=%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%E6%97%A5%E6%9C%AC%E4%B8%80%E8%A1%8C%E6%97%85%E7%A8%8B%E8%A6%8B%E4%BA%8C%E4%B8%89" rel="stylesheet">
+<link rel="preload" as="image" href="assets/scene.jpg">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-k"><span>日</span><span>本</span></div>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+  <div class="loader-meta mono"><span>Japão 2027 · Experiência VIP</span><span id="loaderNum">000</span></div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" data-magnetic><i></i>JAPÃO <span class="mute-n">2027</span></a>
+  <nav aria-label="Principal">
+    <ul class="nav-links">
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#roteiro">Roteiro</a></li>
+      <li><a href="#cronograma">Cronograma</a></li>
+      <li><a href="#palestrantes">Palestrantes</a></li>
+      <li><a href="#inscricao">Inscrição</a></li>
+    </ul>
+  </nav>
+  <div class="nav-r">
+    <a class="btn nav-cta" href="#inscricao" data-magnetic><span class="long">Quero</span> participar
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#experiencia"><small>01</small>Experiência</a></li>
+    <li><a href="#roteiro"><small>02</small>Roteiro</a></li>
+    <li><a href="#cronograma"><small>03</small>Cronograma</a></li>
+    <li><a href="#palestrantes"><small>04</small>Palestrantes</a></li>
+    <li><a href="#inscricao"><small>05</small>Inscrição</a></li>
+  </ul>
+  <p class="mono">22–29 abril 2027 · Brasil · Doha · Japão</p>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="reveal" id="reveal" aria-hidden="true">
+    <picture>
+      <source media="(max-width:700px)" srcset="assets/img/yasaka-m-l.webp 1200w, assets/img/yasaka-m-xl.webp 2400w" sizes="100vw">
+      <img src="assets/img/yasaka-l.webp" srcset="assets/img/yasaka-l.webp 1200w, assets/img/yasaka-xl.webp 2400w" sizes="100vw" alt="" decoding="async" fetchpriority="low">
+    </picture>
+    <div class="reveal-cap wrap"><span class="mono">Yasaka · Higashiyama · Kyoto</span><p class="wide">O Japão <em>por dentro.</em></p></div>
+  </div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+  <div class="kana" aria-hidden="true">にっぽん</div>
+  <div class="stage">
+    <div class="sun" id="sun"><img src="assets/scene.jpg" alt="Pagode e Monte Fuji sob o sol vermelho"></div>
+    <div class="title">
+      <div class="kanji" aria-hidden="true"><span>日</span><span>本</span></div>
+      <h1 id="heroTitle">JAPÃO</h1>
+    </div>
+    <div class="pill" id="pill">22 a 29 de abril · 2027</div>
+  </div>
+  <div class="hero-meta mono" id="heroMeta">
+    <div><span>Rota</span><b>Brasil · Doha · Japão</b></div>
+    <div><span>No Japão</span><b>8 dias / 7 cidades</b></div>
+    <div><span>Formato</span><b>VIP · transporte privativo</b></div>
+    <div><span>1º lote</span><b>R$ 25 mil até 15/12</b></div>
+  </div>
+  <a href="#experiencia" class="scroll-cue mono" aria-label="Rolar para baixo"><i></i>Role</a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-label="Palestrantes">
+  <div class="mq-row" data-dir="1"><div class="mq-track" id="mq1"></div></div>
+  <div class="mq-row mq-row--red" data-dir="-1"><div class="mq-track" id="mq2"></div></div>
+</div>
+
+<!-- ============ VISÃO GERAL ============ -->
+<section class="overview light wrap" id="experiencia">
+  <div class="label"><span class="mono">Visão geral</span><span class="mono mute">01 / 06</span></div>
+  <p class="statement" id="statement">Uma jornada pensada para criar <em>relacionamentos reais</em> entre brasileiros e a comunidade no Japão.</p>
+  <div class="stats">
+    <div class="stat"><span class="mono mute">Dias no Japão</span><div class="num" data-count="8">8</div></div>
+    <div class="stat"><span class="mono mute">Cidades</span><div class="num" data-count="7">7</div></div>
+    <div class="stat"><span class="mono mute">Eventos</span><div class="num" data-count="2">2</div></div>
+  </div>
+</section>
+
+<!-- ============ ROTEIRO (horizontal) ============ -->
+<section class="tour" id="roteiro">
+  <div class="tour-pin" id="tourPin">
+    <div class="wrap tour-top">
+      <div class="label"><span class="mono">Roteiro VIP</span><span class="mono mute">02 / 06</span></div>
+      <div class="tour-head">
+        <h2 class="wide" data-split>8 dias. <em>7 cidades.</em></h2>
+        <div class="tour-side" data-reveal>
+          <p class="mute">De Tóquio a Osaka, passando por Yokohama, Inuyama, Nagoya, Kyoto e o Monte Fuji. Viagem pastoral, cultural e turística com transporte privativo.</p>
+          <a class="btn btn-lg" href="#cronograma" data-magnetic>Ver cronograma completo
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="days" id="days" data-cursor="arraste"></div>
+    <div class="wrap tour-foot">
+      <div class="tour-prog"><i id="tourProg"></i></div>
+      <span class="mono mute" id="tourHint">Role para percorrer os 8 dias</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRONOGRAMA ============ -->
+<section class="sched" id="cronograma">
+  <div class="wrap sched-head">
+    <div class="label"><span class="mono">Cronograma</span><span class="mono mute">03 / 06</span></div>
+    <h2 class="wide" data-split>Dia a dia <span class="jp">旅程</span></h2>
+    <p class="mute" data-reveal>Toque em um dia para ver horários, lugares e a rota no mapa. Horários estimados, sujeitos a trânsito, clima e confirmações.</p>
+  </div>
+  <div class="daybar" id="daybar">
+    <div class="tabs" role="tablist" aria-label="Dias do roteiro" id="tabs"><span class="ink" id="ink"></span></div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+  <div class="panel" id="panel" role="tabpanel" tabindex="-1">
+    <div class="p-col">
+      <div class="gallery" id="gallery" data-cursor="ver">
+        <div class="dots" id="dots"></div>
+        <div class="g-cap"><span class="mono" id="cap"></span><span class="ilu" id="ilu" hidden>Imagem ilustrativa</span></div>
+      </div>
+      <div class="map">
+        <div class="map-h"><span class="mono">Rota do dia</span><span class="mono" id="maplbl"></span></div>
+        <svg viewBox="0 0 420 215" id="map" role="img" aria-label="Mapa esquemático da rota"></svg>
+      </div>
+    </div>
+    <div class="p-col">
+      <div class="d-num"><b id="dn">01</b><span class="mono" id="dd"></span></div>
+      <h3 class="wide d-title" id="dt"></h3>
+      <p class="d-sub" id="ds"></p>
+      <ol class="tl" id="tl"></ol>
+      <div class="hl"><span class="k" aria-hidden="true">見</span><span class="mono">Destaque da experiência</span><p id="hl"></p></div>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+  <div class="pager wrap">
+    <button class="pg" id="prev" type="button" data-magnetic><span class="mono">← Dia anterior</span><b></b></button>
+    <button class="pg nx" id="next" type="button" data-magnetic><span class="mono">Próximo dia →</span><b></b></button>
+  </div>
+</section>
+
+<!-- ============ PROGRAMAÇÃO ============ -->
+<section class="program wrap" id="programacao">
+  <div class="label"><span class="mono">Programação</span><span class="mono mute">04 / 06</span></div>
+  <div class="ph">
+    <h2 class="wide" data-split>Dois dias <em>de eventos.</em></h2>
+    <p data-reveal>Turismo, conexões ministeriais e networking empresarial. Dois encontros que aproximam pessoas, igrejas e negócios entre os dois países.</p>
+  </div>
+  <div class="rows">
+    <article class="row" data-reveal>
+      <span class="mono">01</span>
+      <h3 class="wide">Conferência</h3>
+      <div><p>Pastores, líderes e membros de igrejas no Japão. Comunhão, troca de experiências, oração e conexões ministeriais.</p>
+        <div class="tags"><span>Comunhão</span><span>Oração</span><span>Conexões ministeriais</span></div></div>
+      <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+    </article>
+    <article class="row" data-reveal>
+      <span class="mono">02</span>
+      <h3 class="wide">Encontro empresarial</h3>
+      <div><p>Empresários japoneses, pastores e empresários brasileiros. Networking, intercâmbio e futuras parcerias.</p>
+        <div class="tags"><span>Networking</span><span>Intercâmbio</span><span>Parcerias</span></div></div>
+      <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PRELETORES ============ -->
+<section class="crew" id="palestrantes">
+  <div class="wrap"><div class="label"><span class="mono">Quem vai</span><span class="mono mute">05 / 06</span></div></div>
+  <div class="crew-grid wrap">
+    <div class="crew-side">
+      <h2 class="wide" data-split>Os <em>preletores.</em></h2>
+      <div class="crew-count"><b data-count="21">21</b><span class="mono mute">pastores, líderes<br>e empresários</span></div>
+      <div class="crew-river" aria-hidden="true"><div class="col"><div class="col-track" id="river1"></div></div><div class="col col--rev"><div class="col-track" id="river2"></div></div><div class="col"><div class="col-track" id="river3"></div></div></div>
+    </div>
+    <ol class="crew-list" id="crewList"></ol>
+  </div>
+</section>
+
+<!-- ============ ENTREGA ============ -->
+<section class="deliver light wrap">
+  <div class="label"><span class="mono">O que o projeto entrega</span><span class="mono mute">—</span></div>
+  <div class="dgrid">
+    <article class="card vid" data-tilt data-reveal>
+      <div class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+      <div class="card-top"><span class="mono rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
+      <div class="card-body">
+        <span class="mono mute">Produção audiovisual</span>
+        <h3 class="wide">Registrar.<br>Compartilhar.</h3>
+        <p><strong>Videomaker profissional.</strong> Captação de passeios, encontros, conferência, networking e momentos marcantes da viagem.</p>
+      </div>
+    </article>
+    <article class="card ig" data-tilt data-reveal>
+      <div class="card-top"><span class="mono">Divulgação</span><span class="mono">Instagram · Yudi Tamashiro</span></div>
+      <div>
+        <h3 class="wide">Alcance.<br>Divulgação.</h3>
+        <div class="igstats">
+          <div><strong data-count="2" data-pad="2">02</strong><span class="mono">Publicações no feed</span></div>
+          <div><strong data-count="3" data-pad="2">03</strong><span class="mono">Combos de stories</span></div>
+        </div>
+        <div class="phases"><span>Lançamento</span><span>Divulgação</span><span>Chamada final</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ POR QUE ============ -->
+<section class="why wrap">
+  <div class="label"><span class="mono">Por que estar lá</span><span class="mono mute">—</span></div>
+  <h2 class="wide" data-split>Conexões <em>sem fronteiras.</em></h2>
+  <div class="wgrid">
+    <article data-reveal><div class="n">一</div><h3>Conexões ministeriais</h3><p>Comunhão e troca de experiências com pastores, líderes e igrejas brasileiras no Japão.</p></article>
+    <article data-reveal><div class="n">二</div><h3>Networking empresarial</h3><p>Contato direto com empresários japoneses e brasileiros, abrindo caminho para intercâmbio e futuras parcerias.</p></article>
+    <article data-reveal><div class="n">三</div><h3>Visibilidade</h3><p>Cobertura de um videomaker profissional e divulgação no Instagram do Yudi Tamashiro, do lançamento à chamada final.</p></article>
+  </div>
+</section>
+
+<!-- ============ INSCRIÇÃO ============ -->
+<section class="signup light wrap" id="inscricao">
+  <div class="label"><span class="mono">Inscrição</span><span class="mono mute">06 / 06</span></div>
+  <h2 class="wide" data-split>Garanta <em>sua vaga.</em></h2>
+  <div class="sgrid">
+    <aside class="offer" id="offer" data-reveal>
+      <div class="offer-top"><span class="mono tag" id="lote">1º lote · até 15/12</span><span class="mono mute">Por pessoa</span></div>
+      <div class="offer-price">
+        <div class="val" id="price">R$ 25.000</div>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><b data-u="d">00</b><span class="mono">dias</span></div>
+          <div><b data-u="h">00</b><span class="mono">horas</span></div>
+          <div><b data-u="m">00</b><span class="mono">min</span></div>
+          <div><b data-u="s">00</b><span class="mono">seg</span></div>
+        </div>
+        <p class="mono next" id="nextprice">A partir de 16/12: <s>R$ 33.000</s></p>
+      </div>
+      <div class="incl">
+        <span class="mono mute">Incluso no pacote</span>
+        <ul>
+          <li><i>✈</i><div><b>Passagens aéreas</b><span>Brasil → Catar → Japão</span></div></li>
+          <li><i>⌂</i><div><b>Hotel com café da manhã</b><span>Hospedagem durante todo o roteiro</span></div></li>
+          <li><i>◎</i><div><b>Turismo e transporte</b><span>Conduzidos por duas empresas de turismo, com transporte privativo</span></div></li>
+        </ul>
+      </div>
+      <div class="pay">
+        <span class="mono mute">Pagamento</span>
+        <div class="chips"><span>Pix</span><span>Cartão de crédito</span></div>
+      </div>
+    </aside>
+
+    <form class="form" id="form" novalidate data-reveal>
+      <div class="f-head"><span class="mono">Ficha de inscrição</span><span class="mono mute">Leva 1 minuto</span></div>
+      <div class="field full"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" autocomplete="name" required placeholder="Seu nome e sobrenome"><small></small></div>
+      <div class="field"><label for="f-tel">Telefone / WhatsApp</label><input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000"><small></small></div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com"><small></small></div>
+      <div class="field"><label for="f-cidade">Cidade</label><input id="f-cidade" name="cidade" autocomplete="address-level2" required placeholder="Sua cidade"><small></small></div>
+      <div class="field"><label for="f-uf">Estado</label>
+        <select id="f-uf" name="estado" autocomplete="address-level1" required><option value="">Selecione</option></select><small></small></div>
+      <div class="field full qty">
+        <label id="l-qtd">Quantas pessoas?</label>
+        <div class="stepper" role="group" aria-labelledby="l-qtd">
+          <button type="button" data-step="-1" aria-label="Menos uma pessoa">−</button>
+          <output id="qtd" aria-live="polite">1</output>
+          <button type="button" data-step="1" aria-label="Mais uma pessoa">+</button>
+        </div>
+        <div class="total"><span class="mono mute">Total estimado</span><b id="total">R$ 25.000</b></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-lg submit" type="submit" data-cursor="enviar">Confirmar inscrição
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <p class="mono mute fine">Ao confirmar, sua ficha fica pronta para enviar pelo WhatsApp com um toque.</p>
+      <p class="mono cfg-warn" id="cfgwarn" hidden>Inscrições ainda não conectadas.</p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 41l11 11 22-24" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <h3 class="wide">Quase lá.</h3>
+      <p id="done-msg"></p>
+      <div class="done-actions">
+        <a class="btn btn-lg btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar no WhatsApp
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <button type="button" class="btn btn-ghost" id="again">Nova inscrição</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final" id="contato">
+  <div class="ring" id="ring" aria-hidden="true"></div>
+  <div class="wrap final-in">
+    <p class="mono final-k">22–29 abr 2027 / 8 dias / 7 cidades</p>
+    <h2 class="wide" id="finalTitle">22 pessoas. <em>Um projeto.</em></h2>
+    <p class="final-p">Uma experiência que aproxima pessoas, igrejas e negócios entre Brasil e Japão.</p>
+    <a class="btn btn-lg" href="#inscricao" data-magnetic>Garantir minha vaga
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </div>
+  <footer class="foot">
+    <div class="support"><span class="mono">Apoio</span><img src="assets/urus.png" alt="URUS Global"></div>
+    <button type="button" class="mono credits-btn" id="creditsBtn" aria-expanded="false" aria-controls="credits">Créditos das fotos</button>
+    <a class="mono" href="#top">Voltar ao topo ↑</a>
+  </footer>
+  <div class="credits wrap" id="credits" hidden><ul id="creditsList"></ul></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="assets/roteiro.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
