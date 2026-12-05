@@ -1,0 +1,15 @@
+{
+  "name": "japao2027",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site Japão 2027 · Experiência VIP",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "build": "rm -rf dist && mkdir dist && cp index.html dist/ && rsync -a --exclude '.DS_Store' assets dist/",
+    "preview": "npm run build && wix preview",
+    "release": "npm run build && wix release"
+  },
+  "devDependencies": {
+    "@wix/cli": "^1.2.22"
+  }
+}

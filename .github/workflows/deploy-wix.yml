@@ -1,0 +1,44 @@
+name: Deploy no Wix
+
+# Publica o site no Wix Headless a cada push na main.
+# Também pode ser disparado manualmente na aba Actions ("Run workflow").
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-wix
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Montar a pasta dist
+        run: npm run build
+
+      - name: Login no Wix (API key)
+        run: |
+          if [ -z "$WIX_API_KEY" ]; then
+            echo "::error::Segredo WIX_API_KEY não configurado. Crie em Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npx wix login --api-key "$WIX_API_KEY"
+        env:
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+
+      - name: Publicar no Wix
+        run: npx wix release --comment "$(git log -1 --pretty=%s | cut -c1-200) (${GITHUB_SHA::7})"
