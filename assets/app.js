@@ -300,8 +300,11 @@
   })();
 
   /* timecode do cartão REC */
-  const tc = $('#tc'); let fr = 0;
-  setInterval(() => { fr++; const s = Math.floor(fr / 24); tc.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, fr % 24].map(pad2).join(':'); }, 1000 / 24);
+  const tc = $('#tc'); let fr = 0, tcOn = false;
+  new IntersectionObserver(([e]) => { tcOn = e.isIntersecting; }).observe(tc);
+  setInterval(() => { fr++; if (!tcOn) return; const s = Math.floor(fr / 24); tc.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, fr % 24].map(pad2).join(':'); }, 1000 / 24);
+  // colunas de retratos param quando saem da tela
+  new IntersectionObserver(([e]) => { $('.crew-river').classList.toggle('is-off', !e.isIntersecting); }, { rootMargin: '100px' }).observe($('.crew-river'));
 
   /* ================= SEM GSAP: versão estática ================= */
   const tour = $('#roteiro');
@@ -364,9 +367,11 @@
   /* ================= MARQUEE (reage à rolagem) ================= */
   $$('.mq-row').forEach((row) => {
     const track = $('.mq-track', row), dir = +row.dataset.dir;
-    let x = 0, half = track.scrollWidth / 2, boost = 0, sk = 0;
+    let x = 0, half = track.scrollWidth / 2, boost = 0, sk = 0, on = true;
     new ResizeObserver(() => { half = track.scrollWidth / 2; }).observe(track);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; }, { rootMargin: '80px' }).observe(row);
     gsap.ticker.add((t, dt) => {
+      if (!on) return;
       const v = lenis ? lenis.velocity : 0;
       boost += (Math.min(Math.abs(v), 60) * 1.4 - boost) * 0.08;
       const s = reduce ? 0 : (50 + boost * 12) * (dt / 1000) * (v < -0.5 ? -1 : 1);
@@ -493,7 +498,7 @@
     // 2) o sol perde a foto e vira o disco vermelho puro, indo para o topo do pagode
       .to('#sun img', { opacity: 0, duration: 0.3 }, 0.1)
       .set('.stage', { mixBlendMode: 'multiply' }, 0.34)
-      .to('#sun', { x: () => T.x, y: () => T.y, scale: () => T.s, boxShadow: '0 0 0 0 rgba(213,43,30,0)', duration: 0.6, ease: 'power2.inOut' }, 0.12)
+      .to('#sun', { x: () => T.x, y: () => T.y, scale: () => T.s, duration: 0.6, ease: 'power2.inOut' }, 0.12)
     // 3) a rua de Kyoto se revela em círculo a partir do sol
       .fromTo('#reveal', { clipPath: () => `circle(0% at ${T.px}% ${T.py}%)` }, { clipPath: () => `circle(150% at ${T.px}% ${T.py}%)`, duration: 0.6, ease: 'power2.in' }, 0.2)
       .fromTo('#reveal img', { scale: 1.25 }, { scale: 1, duration: 0.8 }, 0.2)
@@ -527,14 +532,13 @@
       chs.forEach((c, i) => { const w = Math.sin(performance.now() / 120 + i * 0.9) * e; c.sk(Math.max(-28, Math.min(28, -vx * 0.9))); c.y(w * 26); });
       kana(mouse.nx * -40 - vx * 2);
     });
-    $('#sun').style.boxShadow = '';
   }
 
-  function heroIntro() {
+  function heroIntro(skipSun) {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('.kana', { yPercent: -60, opacity: 0, duration: 1.6 }, 0)
-      .from('#sun', { scale: 0.3, yPercent: 40, opacity: 0, duration: 1.8 }, 0.05)
-      .from('.kanji span', { yPercent: 70, opacity: 0, filter: 'blur(18px)', duration: 1.5, stagger: 0.12 }, 0.25)
+    tl.from('.kana', { yPercent: -60, opacity: 0, duration: 1.6 }, 0);
+    if (!skipSun) tl.from('#sun', { scale: 0.3, yPercent: 40, opacity: 0, duration: 1.8 }, 0.05);
+    tl.from('.kanji span', { yPercent: 70, opacity: 0, filter: 'blur(18px)', duration: 1.5, stagger: 0.12 }, 0.25)
       .from('#heroTitle .ch', { yPercent: 120, opacity: 0, filter: 'blur(10px)', rotate: 6, duration: 1.3, stagger: 0.06 }, 0.45)
       .from('#pill', { y: 24, opacity: 0, scale: 0.9, duration: 1 }, 0.9)
       .from('#heroMeta > div', { y: 30, opacity: 0, duration: 1, stagger: 0.08 }, 1)
@@ -543,25 +547,69 @@
     return tl;
   }
 
-  /* ================= LOADER → INÍCIO ================= */
+  /* ================= ABERTURA → INÍCIO =================
+     1) anel vermelho se desenha com o contador  2) 日本 é traçado e preenchido
+     3) "ようこそ、日本へ" sobe  4) o sol se enche  5) portas shoji se abrem e o sol
+     voa até o sol da página, que assume a cena */
   function start() {
     setupReveals();
     window.__appReady = true;
+    const loader = $('#loader');
+    if (reduce) {
+      loader.remove();
+      if (hashDay) setTimeout(() => scrollToEl($('#cronograma')), 300);
+      return;
+    }
+    // a abertura sempre começa no topo, para o sol pousar no lugar certo
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    // a entrada do topo já nasce pausada (esconde os elementos por trás das portas)
+    const intro = heroIntro(true).pause();
     const go = () => {
-      if (!reduce) heroIntro().eventCallback('onComplete', () => { heroScroll(); ScrollTrigger.refresh(); });
-      if (hashDay) setTimeout(() => scrollToEl($('#cronograma')), 400);
+      intro.play().eventCallback('onComplete', () => { heroScroll(); ScrollTrigger.refresh(); });
+      if (hashDay) setTimeout(() => scrollToEl($('#cronograma')), 900);
       ScrollTrigger.refresh();
     };
-    const loader = $('#loader');
-    if (reduce) { loader.remove(); go(); return; }
     lenis && lenis.stop();
-    const o = { v: 0 };
-    gsap.timeline()
-      .from('.loader-k span', { yPercent: 110, duration: 0.8, ease: 'expo.out', stagger: 0.1 })
-      .to(o, { v: 100, duration: 0.9, ease: 'power2.inOut', onUpdate: () => { $('#loaderNum').textContent = String(Math.round(o.v)).padStart(3, '0'); gsap.set('#loaderBar', { scaleX: o.v / 100 }); } }, 0.1)
-      .to('.loader-k span', { yPercent: -110, duration: 0.55, ease: 'expo.in', stagger: 0.05 })
-      .fromTo(loader, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'expo.inOut', onStart: () => setTimeout(go, 200) }, '-=0.2')
-      .add(() => { loader.remove(); lenis && lenis.start(); });
+    const stage = $('#loaderStage'), ring = $('.l-ring'), disc = $('.l-disc'), kanji = $('.l-kanji');
+    const RL = 2 * Math.PI * 150;
+    gsap.set(ring, { strokeDasharray: RL, strokeDashoffset: RL, rotation: -90, svgOrigin: '200 200' });
+    gsap.set(disc, { scale: 0, svgOrigin: '200 200' });
+    gsap.set(kanji, { strokeDasharray: 900, strokeDashoffset: 900 });
+    gsap.set('.loader-jp span', { yPercent: 110, opacity: 0 });
+    gsap.set('.loader-pt', { opacity: 0, y: 10 });
+
+    let F = { x: 0, y: 0, s: 1 };
+    const flip = () => {
+      const sr = $('#sun').getBoundingClientRect(), dr = disc.getBoundingClientRect(), st = stage.getBoundingClientRect();
+      const dcx = dr.left + dr.width / 2, dcy = dr.top + dr.height / 2;
+      gsap.set(stage, { transformOrigin: `${dcx - st.left}px ${dcy - st.top}px` });
+      F = { x: sr.left + sr.width / 2 - dcx, y: sr.top + sr.height / 2 - dcy, s: sr.width / dr.width };
+    };
+    const run = () => {
+      const o = { v: 0 };
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .to(o, { v: 100, duration: 2, ease: 'power2.inOut', onUpdate: () => { $('#loaderNum').textContent = String(Math.round(o.v)).padStart(3, '0'); gsap.set('#loaderBar', { scaleX: o.v / 100 }); } }, 0)
+        .to(ring, { strokeDashoffset: 0, duration: 1.6, ease: 'power3.inOut' }, 0)
+        .to(kanji, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' }, 0.2)
+        .to(kanji, { fillOpacity: 1, strokeOpacity: 0, duration: 0.6, ease: 'power2.out' }, 1.3)
+        .to('.loader-jp span', { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.06 }, 0.55)
+        .to('.loader-pt', { opacity: 1, y: 0, duration: 0.8 }, 1.05)
+        .to(disc, { scale: 1, duration: 0.75, ease: 'expo.inOut' }, 1.7)
+        .add(flip, 2.4)
+        .to(kanji, { opacity: 0, scale: 0.92, svgOrigin: '200 200', duration: 0.35, ease: 'power2.in' }, 2.4)
+        .to(['.loader-jp', '.loader-pt', '.loader-bar', '.loader-meta'], { opacity: 0, y: -14, duration: 0.35, ease: 'power2.in', stagger: 0.04 }, 2.4)
+        .to(ring, { opacity: 0, duration: 0.3 }, 2.4)
+        .to('.shoji-l', { xPercent: -101, duration: 1.15, ease: 'expo.inOut' }, 2.55)
+        .to('.shoji-r', { xPercent: 101, duration: 1.15, ease: 'expo.inOut' }, 2.55)
+        .to(stage, { x: () => F.x, y: () => F.y, scale: () => F.s, duration: 1.15, ease: 'expo.inOut' }, 2.55)
+        .add(go, 3.1)
+        .to(stage, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 3.55)
+        .add(() => { loader.remove(); lenis && lenis.start(); });
+    };
+    // espera a fonte japonesa (no máximo 1,2 s) para o traço do 日本 sair na letra certa
+    const fontOk = document.fonts && document.fonts.load ? document.fonts.load('900 100px "Noto Serif JP"', '日本ようこそ') : Promise.resolve();
+    Promise.race([fontOk, new Promise((r) => setTimeout(r, 1200))]).then(run, run);
   }
   start();
 

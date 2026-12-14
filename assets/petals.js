@@ -64,7 +64,11 @@ export function initPetals(canvas, { count = 60, mouse = { nx: 0, ny: 0 }, progr
   }
   new ResizeObserver(resize).observe(canvas); resize();
 
-  let visible = true;
+  // posição do canvas: medida só quando a página rola ou muda de tamanho (no máximo 1x por quadro)
+  let visible = true, rect = canvas.getBoundingClientRect(), dirty = false;
+  const mark = () => { dirty = true; };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(canvas);
 
   const dummy = new THREE.Object3D();
@@ -78,7 +82,8 @@ export function initPetals(canvas, { count = 60, mouse = { nx: 0, ny: 0 }, progr
     const e = mouse.energy || 0, vx = mouse.vx || 0, vy = mouse.vy || 0, sp = Math.min(mouse.speed || 0, 90);
     wind += ((mouse.nx || 0) * 1.2 + vx * 0.06 * e - wind) * 0.05;
     const speed = 1 + pr * 2.2;
-    const r = canvas.getBoundingClientRect();
+    if (dirty) { rect = canvas.getBoundingClientRect(); dirty = false; }
+    const r = rect;
     const mx = ((mouse.x - r.left) / r.width - 0.5) * W, my = -((mouse.y - r.top) / r.height - 0.5) * H;
     const R2 = (2.2 + e * 2.5) ** 2;
     for (let i = 0; i < count; i++) {

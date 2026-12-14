@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japão 2027 Experiência VIP</title>
+<meta name="claude:search" content="Site de uma viagem VIP ao Japão em abril de 2027, com roteiro dia a dia, mapa da rota, programação, lista de preletores e ficha de inscrição. Página escura e animada, com sol vermelho, pagode de Kyoto em preto e branco e pétalas de sakura. Parecido com um site de evento ou de pacote de viagem.">
 <meta name="description" content="Japão 2027 · Experiência VIP. 22 a 29 de abril, 8 dias, 7 cidades, transporte privativo. Inscrições abertas.">
 <meta name="theme-color" content="#0b0c0c">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__appReady)document.documentElement.classList.add('fallback')},5000)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap&text=%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%E6%97%A5%E6%9C%AC%E4%B8%80%E8%A1%8C%E6%97%85%E7%A8%8B%E8%A6%8B%E4%BA%8C%E4%B8%89" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap&text=%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93%E6%97%A5%E6%9C%AC%E4%B8%80%E8%A1%8C%E6%97%85%E7%A8%8B%E8%A6%8B%E4%BA%8C%E4%B8%89%E3%82%88%E3%81%86%E3%81%93%E3%81%9D%E3%80%81%E3%81%B8" rel="stylesheet">
 <link rel="preload" as="image" href="assets/scene.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -19,7 +20,18 @@
 
 <!-- ============ LOADER ============ -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-k"><span>日</span><span>本</span></div>
+  <div class="shoji shoji-l"></div><div class="shoji shoji-r"></div>
+  <div class="loader-center">
+    <div class="loader-stage" id="loaderStage">
+      <svg class="loader-svg" viewBox="0 0 400 400">
+        <circle class="l-disc" cx="200" cy="200" r="150"/>
+        <circle class="l-ring" cx="200" cy="200" r="150"/>
+        <text class="l-kanji" x="200" y="206" text-anchor="middle" dominant-baseline="central">日本</text>
+      </svg>
+    </div>
+    <div class="loader-jp"><span>よ</span><span>う</span><span>こ</span><span>そ</span><span>、</span><span>日</span><span>本</span><span>へ</span></div>
+    <p class="loader-pt mono">Bem-vindos ao Japão</p>
+  </div>
   <div class="loader-bar"><i id="loaderBar"></i></div>
   <div class="loader-meta mono"><span>Japão 2027 · Experiência VIP</span><span id="loaderNum">000</span></div>
 </div>
