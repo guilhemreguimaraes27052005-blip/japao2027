@@ -588,7 +588,7 @@
     };
     const run = () => {
       const o = { v: 0 };
-      gsap.timeline({ defaults: { ease: 'expo.out' } })
+      window.__loaderTL = gsap.timeline({ defaults: { ease: 'expo.out' } })
         .to(o, { v: 100, duration: 2, ease: 'power2.inOut', onUpdate: () => { $('#loaderNum').textContent = String(Math.round(o.v)).padStart(3, '0'); gsap.set('#loaderBar', { scaleX: o.v / 100 }); } }, 0)
         .to(ring, { strokeDashoffset: 0, duration: 1.6, ease: 'power3.inOut' }, 0)
         .to(kanji, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' }, 0.2)
