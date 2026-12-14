@@ -2,11 +2,11 @@
    Editar aqui atualiza a home e a página do cronograma. */
 window.ROTEIRO = [
   { stop:"Tóquio", date:"22/04", wd:"Quinta", city:"Chegada a Tóquio", sub:"Shibuya, Harajuku e Shinjuku",
-    route:["narita","tokyo"],
+    route:["haneda","tokyo"],
     imgs:[{src:"shibuya",cap:"Shibuya · Cruzamento"},{src:"harajuku",cap:"Harajuku · Takeshita Street"}],
-    items:[["12h55","Chegada ao Aeroporto de Narita"],["15h00–17h00","Traslado privativo e check-in"],["17h00–18h00","Harajuku e Omotesando"],["18h15–19h30","Shibuya e Hachiko"],["20h00–21h30","Shinjuku e jantar"]],
+    items:[["19/04 · 10h40","Embarque em São Paulo (GRU) com destino a Doha"],["20/04 · 06h30","Chegada a Doha, no Catar"],["21/04 · 20h35","Voo de Doha para Tóquio"],["12h55","Chegada a Tóquio, Aeroporto de Haneda"],["15h00–17h00","Traslado privativo e check-in"],["17h00–18h00","Harajuku e Omotesando"],["18h15–19h30","Shibuya e Hachiko"],["20h00–21h30","Shinjuku e jantar"]],
     hl:"Primeiro contato com a Tóquio contemporânea: moda, luzes e vida urbana.",
-    note:"Os horários podem mudar conforme imigração, bagagens e trânsito." },
+    note:"Voos via Doha com base na passagem atual: ela será reemitida com chegada em Haneda e os horários podem mudar. Em Tóquio, os horários dependem de imigração, bagagens e trânsito." },
 
   { stop:"Yokohama", date:"23/04", wd:"Sexta", city:"Tóquio & Yokohama", sub:"Passeio a partir das 10h",
     route:["tokyo","yokohama"],
@@ -15,10 +15,10 @@ window.ROTEIRO = [
     hl:"Odaiba e Chinatown ficam para o fim da tarde e a noite.",
     note:"" },
 
-  { stop:"Inuyama", date:"24/04", wd:"Sábado", city:"Inuyama & Minokamo", sub:"Evento cristão e encontro institucional",
-    route:["tokyo","inuyama","minokamo"],
-    imgs:[{src:"inuyama",cap:"Castelo de Inuyama"},{src:"cha",cap:"Cerimônia do chá"}],
-    items:[["06h00","Saída de Tóquio"],["10h30–12h00","Chegada estimada a Inuyama"],["A confirmar","Evento cristão com Gabriela Rocha"],["Após evento","Traslado para Minokamo"],["19h00–21h00","Jantar com o prefeito e atividade cultural"],["Após jantar","Pernoite no Marriott, Minokamo"]],
+  { stop:"Evento", date:"24/04", wd:"Sábado", city:"Evento em Nagoya", sub:"Gabriela Rocha · pastores e empresários",
+    route:["tokyo","nagoya","minokamo"],
+    imgs:[{src:"cha",cap:"Cerimônia do chá"}],
+    items:[["06h00","Saída de Tóquio"],["10h30–12h00","Chegada estimada a Nagoya"],["A confirmar","Evento com Gabriela Rocha para pastores e empresários, em Nagoya"],["Após evento","Traslado para Minokamo"],["19h00–21h00","Jantar com o prefeito e atividade cultural"],["Após jantar","Pernoite no Marriott, Minokamo"]],
     hl:"Experiência cultural: encontro com monge budista ou cerimônia do chá.",
     note:"A escolha e o formato com o jantar dependem de confirmação." },
 
@@ -53,15 +53,15 @@ window.ROTEIRO = [
   { stop:"Narita", date:"29/04", wd:"Quinta", city:"Retorno via Doha", sub:"Últimas horas em Tóquio e Aeroporto de Narita",
     route:["tokyo","narita"],
     imgs:[{src:"ueno",cap:"Ueno · Ameyoko"},{src:"narita",cap:"Aeroporto de Narita"}],
-    items:[["08h00–09h00","Café da manhã e check-out"],["09h00–11h30","Passeio a decidir com os pastores"],["11h30–12h00","Almoço rápido / últimas compras"],["12h00","Saída para Narita"],["Até 14h25","Chegada prevista ao aeroporto"],["17h25","Partida de Narita com destino a Doha"]],
+    items:[["08h00–09h00","Café da manhã e check-out"],["09h00–11h30","Passeio a decidir com os pastores"],["11h30–12h00","Almoço rápido / últimas compras"],["12h00","Saída para Narita"],["Até 14h25","Chegada prevista ao aeroporto"],["17h25","Partida de Narita com destino a Doha"],["23h20","Chegada a Doha"],["01/05 · 08h25","Voo de Doha para São Paulo"],["01/05 · 17h05","Chegada a São Paulo (GRU)"]],
     hl:"29 de abril é feriado nacional no Japão: saída com margem de segurança.",
-    note:"A visita da manhã depende do local do hotel e do trânsito." }
+    note:"Retorno via Doha com base na passagem atual. A visita da manhã depende do local do hotel e do trânsito." }
 ];
 
 /* Coordenadas (lon, lat) para o mapa da rota */
 window.PLACES = {
-  narita:{n:"Narita",c:[140.39,35.77]}, tokyo:{n:"Tóquio",c:[139.69,35.69]}, yokohama:{n:"Yokohama",c:[139.64,35.44]},
-  fuji:{n:"Fuji",c:[138.76,35.50]}, minokamo:{n:"Minokamo",c:[137.02,35.44]}, inuyama:{n:"Inuyama",c:[136.94,35.38]},
+  haneda:{n:"Haneda",c:[139.78,35.55]}, narita:{n:"Narita",c:[140.39,35.77]}, tokyo:{n:"Tóquio",c:[139.69,35.69]}, yokohama:{n:"Yokohama",c:[139.64,35.44]},
+  fuji:{n:"Fuji",c:[138.76,35.50]}, minokamo:{n:"Minokamo",c:[137.02,35.44]},
   nagoya:{n:"Nagoya",c:[136.91,35.18]}, kyoto:{n:"Kyoto",c:[135.77,35.01]}, osaka:{n:"Osaka",c:[135.50,34.69]}
 };
 
@@ -69,13 +69,13 @@ window.PLACES = {
 window.CREDITOS = [
 {
 "lugar": "Shibuya",
-"autor": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Celuici&action=edit&redl",
+"autor": "Celuici",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_May_2017_1.jpg"
 },
 {
 "lugar": "Harajuku",
-"autor": "Joe Mabel on Flickr as <a rel=\"nofollow\" clas",
+"autor": "Joe Mabel",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Harajuku_-_Takeshita_Street_13_(15120530713).jpg"
 },
@@ -98,12 +98,6 @@ window.CREDITOS = [
 "page": "https://commons.wikimedia.org/wiki/File:Yokohama_Chinatown_34.jpg"
 },
 {
-"lugar": "Castelo de Inuyama",
-"autor": "ThorstenS",
-"lic": "CC BY-SA 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:Castle_in_Inuyama.JPG"
-},
-{
 "lugar": "Cerimônia do chá",
 "autor": "Ermell",
 "lic": "CC BY-SA 4.0",
@@ -111,7 +105,7 @@ window.CREDITOS = [
 },
 {
 "lugar": "Castelo de Nagoya",
-"autor": "Base64 edit by <a href=\"https://en.wikipedia.",
+"autor": "Base64",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Nagoya_Castle(Edit2).jpg"
 },
@@ -135,7 +129,7 @@ window.CREDITOS = [
 },
 {
 "lugar": "Kinkaku-ji",
-"autor": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Jaycangel&action=edit&re",
+"autor": "Jaycangel",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG"
 },
@@ -147,13 +141,13 @@ window.CREDITOS = [
 },
 {
 "lugar": "Shinsaibashi",
-"autor": "Francisco Restivo from Por",
+"autor": "Francisco Restivo",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Shinsaibashi-suji_(4793145349).jpg"
 },
 {
 "lugar": "Dotonbori",
-"autor": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Sakai_Yayoi&action=edit&",
+"autor": "Sakai Yayoi",
 "lic": "CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_yoru.jpg"
 },
@@ -171,7 +165,7 @@ window.CREDITOS = [
 },
 {
 "lugar": "Ameyoko, Ueno",
-"autor": "Stephen Kelly from San Fra",
+"autor": "Stephen Kelly",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Nighttime_Shoppers,_Ameyoko_Shopping_District,_Ueno_(53415747937).jpg"
 },

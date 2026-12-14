@@ -8,8 +8,8 @@
     whatsapp: '5511962063344', // número que recebe as inscrições (DDI + DDD, só dígitos)
     endpoint: ''               // opcional: Google Apps Script que também salva numa planilha (backend/COMO-CONFIGURAR.md)
   };
-  const PRECO = { lote1: 25000, lote2: 33000, prazo: new Date('2026-12-15T23:59:59-03:00') };
-  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis'];
+  const PRECO = { lote1: 28000, lote2: 33000, prazo: new Date('2026-12-22T23:59:59-03:00') };
+  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis', 'Ricardo Brun', 'Alfredo Lacerda'];
 
   /* ---------------- HELPERS ---------------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -25,7 +25,7 @@
 
   /* ================= CONTEÚDO DINÂMICO ================= */
   // marquees
-  const cities = ['Tóquio', 'Yokohama', 'Inuyama', 'Minokamo', 'Nagoya', 'Kyoto', 'Osaka', 'Monte Fuji', '22–29 abril 2027'];
+  const cities = ['Doha', 'Tóquio', 'Yokohama', 'Nagoya', 'Minokamo', 'Kyoto', 'Osaka', 'Monte Fuji', '22–29 abril 2027'];
   const fill = (el, arr) => { const s = arr.map((t) => `<span>${t}</span>`).join(''); el.innerHTML = s + s; };
   fill($('#mq1'), NAMES); fill($('#mq2'), cities);
 
@@ -122,7 +122,7 @@
 
   // mapa esquemático
   const proj = ([lon, lat]) => [22 + (lon - 135.3) / (140.55 - 135.3) * 376, 20 + (35.92 - lat) / (35.92 - 34.62) * 170];
-  const LBL = { narita: [0, -10, 'middle'], tokyo: [-8, -8, 'end'], yokohama: [8, 12, 'start'], fuji: [0, -12, 'middle'], minokamo: [9, -4, 'start'], inuyama: [-9, -4, 'end'], nagoya: [-9, 12, 'end'], kyoto: [9, 4, 'start'], osaka: [9, 10, 'start'] };
+  const LBL = { haneda: [9, 4, 'start'], narita: [0, -10, 'middle'], tokyo: [-8, -8, 'end'], yokohama: [8, 12, 'start'], fuji: [0, -12, 'middle'], minokamo: [9, -4, 'start'], inuyama: [-9, -4, 'end'], nagoya: [-9, 12, 'end'], kyoto: [9, 4, 'start'], osaka: [9, 10, 'start'] };
   const allPts = []; R.forEach((d) => d.route.forEach((k) => { if (allPts[allPts.length - 1] !== k) allPts.push(k); }));
   const svg = $('#map');
   svg.innerHTML = `<polyline class="all" points="${allPts.map((k) => proj(P[k].c).join(',')).join(' ')}"/><polyline class="seg" id="seg"/>` +
