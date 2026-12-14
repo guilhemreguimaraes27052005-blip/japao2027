@@ -9,7 +9,7 @@
     endpoint: ''               // opcional: Google Apps Script que também salva numa planilha (backend/COMO-CONFIGURAR.md)
   };
   const PRECO = { lote1: 28000, lote2: 33000, prazo: new Date('2026-12-22T23:59:59-03:00') };
-  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis', 'Ricardo Brun', 'Alfredo Lacerda'];
+  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis', 'Ricardo Brunelli', 'Alfredo Lacerda'];
 
   /* ---------------- HELPERS ---------------- */
   const $ = (s, el = document) => el.querySelector(s);
