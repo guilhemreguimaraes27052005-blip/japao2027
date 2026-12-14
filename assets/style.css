@@ -494,3 +494,8 @@ body.nav-shown .daybar{top:var(--navh)}
 .done .btn-wa:hover{background:#fff}
 .done .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.6)}
 :root{color-scheme:dark}
+
+/* programação: título longo do evento único em cima, texto embaixo */
+.program .ph{grid-template-columns:1fr;gap:18px}
+.program .ph h2{font-size:clamp(40px,6.6vw,112px)}
+.program .ph p{max-width:56ch}
