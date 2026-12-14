@@ -110,7 +110,7 @@
   <div class="stats">
     <div class="stat"><span class="mono mute">Dias no Japão</span><div class="num" data-count="8">8</div></div>
     <div class="stat"><span class="mono mute">Cidades</span><div class="num" data-count="7">7</div></div>
-    <div class="stat"><span class="mono mute">Eventos</span><div class="num" data-count="2">2</div></div>
+    <div class="stat"><span class="mono mute">Evento</span><div class="num" data-count="1">1</div></div>
   </div>
 </section>
 
@@ -177,38 +177,37 @@
 <section class="program wrap" id="programacao">
   <div class="label"><span class="mono">Programação</span><span class="mono mute">04 / 06</span></div>
   <div class="ph">
-    <h2 class="wide" data-split>Dois dias <em>de eventos.</em></h2>
-    <p data-reveal>Turismo, conexões ministeriais e networking empresarial. Dois encontros que aproximam pessoas, igrejas e negócios entre os dois países.</p>
+    <h2 class="wide" data-split>Um evento. <em>Pastores e empresários.</em></h2>
+    <p data-reveal>Um encontro no Japão com louvor de Gabriela Rocha, reunindo pastores, líderes e empresários brasileiros e japoneses.</p>
   </div>
-  <div class="rows">
-    <article class="row" data-reveal>
-      <span class="mono">01</span>
-      <h3 class="wide">Conferência</h3>
-      <div><p>Pastores, líderes e membros de igrejas no Japão. Comunhão, troca de experiências, oração e conexões ministeriais.</p>
-        <div class="tags"><span>Comunhão</span><span>Oração</span><span>Conexões ministeriais</span></div></div>
-      <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-    </article>
-    <article class="row" data-reveal>
-      <span class="mono">02</span>
-      <h3 class="wide">Encontro empresarial</h3>
-      <div><p>Empresários japoneses, pastores e empresários brasileiros. Networking, intercâmbio e futuras parcerias.</p>
-        <div class="tags"><span>Networking</span><span>Intercâmbio</span><span>Parcerias</span></div></div>
-      <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-    </article>
-  </div>
+  <article class="event" data-reveal>
+    <div class="ev-photos">
+      <figure class="ev-ph ev-ph--a"><img src="assets/img/evento-1-m.webp" srcset="assets/img/evento-1-m.webp 640w, assets/img/evento-1-l.webp 1200w" sizes="(max-width:860px) 70vw, 30vw" alt="Preletor no palco com microfone" loading="lazy" decoding="async"></figure>
+      <figure class="ev-ph ev-ph--b"><img src="assets/img/evento-2-m.webp" srcset="assets/img/evento-2-m.webp 640w, assets/img/evento-2-l.webp 1200w" sizes="(max-width:860px) 55vw, 22vw" alt="Preletor pregando em um evento" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="ev-info">
+      <span class="mono ev-when">Previsto · 24/04 · Nagoya</span>
+      <h3 class="wide">Evento para pastores e empresários</h3>
+      <dl class="ev-list">
+        <div><dt class="mono">Louvor</dt><dd>Gabriela Rocha</dd></div>
+        <div><dt class="mono">Para quem</dt><dd>Pastores, líderes e empresários</dd></div>
+        <div><dt class="mono">O que acontece</dt><dd>Louvor, comunhão, oração e networking entre Brasil e Japão</dd></div>
+      </dl>
+      <div class="tags"><span>Louvor</span><span>Comunhão</span><span>Networking</span><span>Parcerias</span></div>
+      <p class="mono mute ev-note">Data e horário finais a confirmar.</p>
+    </div>
+  </article>
 </section>
 
 <!-- ============ PRELETORES ============ -->
 <section class="crew" id="palestrantes">
   <div class="wrap"><div class="label"><span class="mono">Quem vai</span><span class="mono mute">05 / 06</span></div></div>
-  <div class="crew-grid wrap">
-    <div class="crew-side">
-      <h2 class="wide" data-split>Os <em>preletores.</em></h2>
-      <div class="crew-count"><b data-count="23">23</b><span class="mono mute">pastores, líderes<br>e empresários</span></div>
-      <div class="crew-river" aria-hidden="true"><div class="col"><div class="col-track" id="river1"></div></div><div class="col col--rev"><div class="col-track" id="river2"></div></div><div class="col"><div class="col-track" id="river3"></div></div></div>
-    </div>
-    <ol class="crew-list" id="crewList"></ol>
+  <div class="crew-head wrap">
+    <h2 class="wide" data-split>Os <em>preletores.</em></h2>
+    <div class="crew-count"><b data-count="23">23</b><span class="mono mute">pastores, líderes<br>e empresários</span></div>
   </div>
+  <div class="crew-strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
+  <ul class="crew-cards wrap" id="crewList"></ul>
 </section>
 
 <!-- ============ ENTREGA ============ -->
@@ -243,9 +242,9 @@
   <div class="label"><span class="mono">Por que estar lá</span><span class="mono mute">—</span></div>
   <h2 class="wide" data-split>Conexões <em>sem fronteiras.</em></h2>
   <div class="wgrid">
-    <article data-reveal><div class="n">一</div><h3>Conexões ministeriais</h3><p>Comunhão e troca de experiências com pastores, líderes e igrejas brasileiras no Japão.</p></article>
-    <article data-reveal><div class="n">二</div><h3>Networking empresarial</h3><p>Contato direto com empresários japoneses e brasileiros, abrindo caminho para intercâmbio e futuras parcerias.</p></article>
-    <article data-reveal><div class="n">三</div><h3>Visibilidade</h3><p>Cobertura de um videomaker profissional e divulgação no Instagram do Yudi Tamashiro, do lançamento à chamada final.</p></article>
+    <article data-reveal><div class="n n1" aria-hidden="true"><span>一</span></div><h3>Conexões ministeriais</h3><p>Comunhão e troca de experiências com pastores, líderes e igrejas brasileiras no Japão.</p></article>
+    <article data-reveal><div class="n n2" aria-hidden="true"><span>二</span><span>二</span></div><h3>Networking empresarial</h3><p>Contato direto com empresários japoneses e brasileiros, abrindo caminho para intercâmbio e futuras parcerias.</p></article>
+    <article data-reveal><div class="n n3" aria-hidden="true"><span>三</span><span>三</span><span>三</span></div><h3>Visibilidade</h3><p>Cobertura de um videomaker profissional e divulgação no Instagram do Yudi Tamashiro, do lançamento à chamada final.</p></article>
   </div>
 </section>
 

@@ -29,12 +29,11 @@
   const fill = (el, arr) => { const s = arr.map((t) => `<span>${t}</span>`).join(''); el.innerHTML = s + s; };
   fill($('#mq1'), NAMES); fill($('#mq2'), cities);
 
-  // preletores: lista numerada + colunas de retratos em movimento
-  $('#crewList').innerHTML = NAMES.map((n, i) => `<li><span class="mono">${pad2(i + 1)}</span><b>${n}</b><i aria-hidden="true">→</i></li>`).join('');
-  const pics = Array.from({ length: 22 }, (_, i) => `<div class="pic"><img src="assets/p/${pad2(i + 1)}.jpg" alt="" loading="lazy" decoding="async"></div>`);
-  ['#river1', '#river2', '#river3'].forEach((id, c) => {
-    const mine = pics.filter((_, i) => i % 3 === c); const h = mine.join(''); $(id).innerHTML = h + h;
-  });
+  // preletores: cartões compactos com iniciais + faixa de retratos
+  const initials = (n) => n.split(/\s+/).filter((w) => w.length > 2 || /^[A-ZÁ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  $('#crewList').innerHTML = NAMES.map((n) => `<li><span class="av" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>Preletor</small></span></li>`).join('');
+  const pics = Array.from({ length: 22 }, (_, i) => `<div class="pic"><img src="assets/p/${pad2(i + 1)}.jpg" alt="" loading="lazy" decoding="async"></div>`).join('');
+  $('#strip').innerHTML = pics + pics;
   // créditos das fotos
   const CR = window.CREDITOS || [];
   $('#creditsList').innerHTML = CR.map((c) => `<li>${c.lugar}: <a href="${c.page}" target="_blank" rel="noopener">${c.autor || 'Wikimedia Commons'}</a> · ${c.lic}</li>`).join('');
@@ -304,7 +303,7 @@
   new IntersectionObserver(([e]) => { tcOn = e.isIntersecting; }).observe(tc);
   setInterval(() => { fr++; if (!tcOn) return; const s = Math.floor(fr / 24); tc.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, fr % 24].map(pad2).join(':'); }, 1000 / 24);
   // colunas de retratos param quando saem da tela
-  new IntersectionObserver(([e]) => { $('.crew-river').classList.toggle('is-off', !e.isIntersecting); }, { rootMargin: '100px' }).observe($('.crew-river'));
+  new IntersectionObserver(([e]) => { $('.crew-strip').classList.toggle('is-off', !e.isIntersecting); }, { rootMargin: '100px' }).observe($('.crew-strip'));
 
   /* ================= SEM GSAP: versão estática ================= */
   const tour = $('#roteiro');
@@ -415,12 +414,17 @@
       gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(p, '0'); } });
     });
     $$('.stat .num').forEach((el) => gsap.from(el, { yPercent: 60, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
-    // preletores: cada linha entra com uma cortina
+    // preletores: cartões entram em leque, faixa de retratos desliza
     ScrollTrigger.batch('#crewList li', {
-      start: 'top 92%', once: true,
-      onEnter: (els) => gsap.from(els, { clipPath: 'inset(0 100% 0 0)', x: -30, duration: 1, ease: 'expo.out', stagger: 0.06, clearProps: 'clipPath' })
+      start: 'top 94%', once: true,
+      onEnter: (els) => gsap.from(els, { y: 26, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04, clearProps: 'transform' })
     });
-    gsap.from('.crew-river .col', { yPercent: 30, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.crew-river', start: 'top 85%', once: true } });
+    gsap.from('.crew-strip', { xPercent: 12, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.crew-strip', start: 'top 90%', once: true } });
+    // evento: fotos se cruzam com a rolagem
+    gsap.fromTo('.ev-ph--a', { yPercent: 8 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.event', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.ev-ph--b', { yPercent: -4 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.event', start: 'top bottom', end: 'bottom top', scrub: true } });
+    // 一 二 三: uma animação diferente para cada traço
+    kanjiStrokes();
     // cronograma: cabeçalho e painel
     gsap.from('.daybar', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.daybar', start: 'top 95%', once: true } });
     gsap.from('.panel .p-col', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.panel', start: 'top 85%', once: true } });
@@ -433,6 +437,25 @@
       const sec = $(a.getAttribute('href'));
       sec && ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
     });
+  }
+
+  /* ================= TRAÇOS 一 二 三 =================
+     一: pincelada que se desenha da esquerda para a direita
+     二: os dois traços entram cruzados, um de cada lado
+     三: os três traços caem em cascata e quicam */
+  function kanjiStrokes() {
+    const s1 = $$('.n1 span'), s2 = $$('.n2 span'), s3 = $$('.n3 span');
+    const st = (el) => ({ trigger: el, start: 'top 85%', once: true });
+    gsap.fromTo(s1, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: st('.n1') });
+    gsap.from(s2[0], { x: -70, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: st('.n2') });
+    gsap.from(s2[1], { x: 70, opacity: 0, duration: 1.1, ease: 'expo.out', delay: 0.15, scrollTrigger: st('.n2') });
+    gsap.from(s3, { y: -60, opacity: 0, duration: 0.9, ease: 'back.out(2.2)', stagger: 0.14, scrollTrigger: st('.n3') });
+    if (!fine) return;
+    // ao passar o mouse, cada um reage do seu jeito
+    const a1 = $('.n1').closest('article'), a2 = $('.n2').closest('article'), a3 = $('.n3').closest('article');
+    a1.addEventListener('pointerenter', () => gsap.fromTo(s1, { scaleX: 1, transformOrigin: '0% 50%' }, { keyframes: [{ scaleX: 1.35, duration: 0.25, ease: 'power2.out' }, { scaleX: 1, duration: 0.7, ease: 'elastic.out(1, 0.35)' }] }));
+    a2.addEventListener('pointerenter', () => { gsap.to(s2[0], { x: 14, duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1 }); gsap.to(s2[1], { x: -14, duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1 }); });
+    a3.addEventListener('pointerenter', () => gsap.fromTo(s3, { y: 0 }, { keyframes: [{ y: -10, duration: 0.18, ease: 'power2.out' }, { y: 0, duration: 0.45, ease: 'bounce.out' }], stagger: 0.08 }));
   }
 
   /* ================= ROTEIRO HORIZONTAL ================= */
