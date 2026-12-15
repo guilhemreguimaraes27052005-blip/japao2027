@@ -9,7 +9,7 @@
     endpoint: ''               // opcional: Google Apps Script que também salva numa planilha (backend/COMO-CONFIGURAR.md)
   };
   const PRECO = { lote1: 28000, lote2: 33000, prazo: new Date('2026-12-22T23:59:59-03:00') };
-  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis', 'Ricardo Brunelli', 'Alfredo Lacerda'];
+  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis', 'Ricardo Brunelli', 'Alfredo Lacerda', 'Rennan Bellas', 'Daniel Luzolo'];
 
   /* ---------------- HELPERS ---------------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -40,7 +40,7 @@
     'Yudi Tamashiro': 'yuditamashiro', 'Davi Gonçalves': 'davigoncalvesjp', 'Geraldo Majella': 'gm.majella',
     'Rodrigo Moraes': 'prrodrigomoraes', 'Lucio de Paula': 'luciodepaula', 'Israel Willian': 'israelwilian',
     'Felipe Guedes': 'felipeguedes_ofc', 'Leandro Reis': 'oleandroreis', 'Ricardo Brunelli': 'ricardobrunelli',
-    'Alfredo Lacerda': 'aalfredolacerda',
+    'Alfredo Lacerda': 'aalfredolacerda', 'Rennan Bellas': 'rennanbellas', 'Daniel Luzolo': 'manuel_daniel_oficial',
   };
   const IGI = '<svg class="igi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
   $('#crewList').innerHTML = NAMES.map((n) => {
@@ -50,8 +50,8 @@
       ? `<li class="has-ig"><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener" aria-label="Instagram de ${n}">${inner}${IGI}</a></li>`
       : `<li>${inner}</li>`;
   }).join('');
-  const srcs = Array.from({ length: 22 }, (_, i) => `assets/p/${pad2(i + 1)}.jpg`);
-  srcs.splice(3, 0, 'assets/img/evento-1-m.webp'); srcs.splice(12, 0, 'assets/img/evento-2-m.webp');
+  // um retrato por preletor (fotos dos perfis), na mesma ordem da lista
+  const srcs = Array.from({ length: 24 }, (_, i) => `assets/p/${pad2(i + 1)}.jpg`);
   const pics = srcs.map((src) => `<div class="pic"><img src="${src}" alt="" loading="lazy" decoding="async"></div>`).join('');
   $('#strip').innerHTML = pics + pics;
   // créditos das fotos
