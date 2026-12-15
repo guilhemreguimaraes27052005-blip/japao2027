@@ -25,16 +25,22 @@
 
   /* ================= CONTEÚDO DINÂMICO ================= */
   // marquees
-  const cities = ['Doha', 'Tóquio', 'Yokohama', 'Nagoya', 'Minokamo', 'Kyoto', 'Osaka', 'Monte Fuji', '22–29 abril 2027'];
+  const cities = ['Doha', 'Tóquio', 'Yokohama', 'Nagoya', 'Minokamo', 'Kyoto', 'Osaka', 'Monte Fuji', '19/04 a 01/05 · 2027'];
   const fill = (el, arr) => { const s = arr.map((t) => `<span>${t}</span>`).join(''); el.innerHTML = s + s; };
   fill($('#mq1'), NAMES); fill($('#mq2'), cities);
 
   // preletores: cartões compactos com iniciais + faixa de retratos
   const initials = (n) => n.split(/\s+/).filter((w) => w.length > 2 || /^[A-ZÁ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  // Instagram de cada preletor: só o @ (sem o link). Nome sem @ fica sem link.
+  // Instagram de cada preletor (só o @). Nome sem @ fica sem link.
   const INSTAGRAM = {
-    'Yudi Tamashiro': 'yuditamashiro',
-    'César Zanoni': 'cesarzanonioficial',
+    'Joel Pereira': 'joelpereira12', 'Pedro Daniel': 'prpedrodaniel', 'Lukao Carvalho': 'lukaocarvalho',
+    'Renan Aguiar': 'prrenanaguiar', 'Adson Belo': 'adsonbelo', 'César Zanoni': 'cesarzanonioficial',
+    'Venceslau Andrade': 'vences_andrade', 'Filipe Levak': 'filipelevak', 'Vinicius Oliveira': 'pastorviniciusoliveira',
+    'Maurício Santa Fe': 'mauriciosantafe', 'Carlos Eduardo': 'prcarloseduardo', 'Jediael': 'jediael.rosa',
+    'Yudi Tamashiro': 'yuditamashiro', 'Davi Gonçalves': 'davigoncalvesjp', 'Geraldo Majella': 'gm.majella',
+    'Rodrigo Moraes': 'prrodrigomoraes', 'Lucio de Paula': 'luciodepaula', 'Israel Willian': 'israelwilian',
+    'Felipe Guedes': 'felipeguedes_ofc', 'Leandro Reis': 'oleandroreis', 'Ricardo Brunelli': 'ricardobrunelli',
+    'Alfredo Lacerda': 'aalfredolacerda',
   };
   const IGI = '<svg class="igi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
   $('#crewList').innerHTML = NAMES.map((n) => {
@@ -215,7 +221,9 @@
     tabs.scrollTo({ left: t.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2, behavior: first || reduce ? 'auto' : 'smooth' });
     if (focusTab) t.focus({ preventScroll: true });
     if (first || !G || reduce) { render(i); return; }
-    gsap.to(panel, { opacity: 0, y: 16, duration: 0.22, ease: 'power2.in', onComplete: () => { render(i); gsap.to(panel, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }); } });
+    // cliques rápidos: cancela a troca anterior e desenha só o dia escolhido por último
+    gsap.killTweensOf(panel);
+    gsap.to(panel, { opacity: 0, y: 16, duration: 0.22, ease: 'power2.in', onComplete: () => { render(cur); gsap.to(panel, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }); } });
     if (!silent && panel.getBoundingClientRect().top < 0) scrollToEl(panel, -140);
   }
   const placeInk = () => { if (cur < 0) return; const t = tabEls[cur]; if (G) gsap.set(ink, { x: t.offsetLeft, width: t.offsetWidth }); };

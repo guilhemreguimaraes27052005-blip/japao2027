@@ -302,7 +302,11 @@ body.nav-shown .daybar{top:var(--navh)}
 .crew-cards li.has-ig:hover .igi{color:var(--yellow);transform:scale(1.15)}
 .crew-cards li.has-ig:hover small{color:var(--yellow)}
 .crew-cards small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:3px}
-@media (max-width:520px){.crew-cards{grid-template-columns:1fr 1fr;gap:8px}.crew-cards li{padding:10px;gap:10px}.crew-cards li.has-ig{padding:0}.crew-cards li.has-ig a{padding:10px;gap:10px}.av{flex-basis:34px;height:34px;font-size:11px}.crew-cards b{font-size:14px}}
+.crew-cards li,.crew-cards li.has-ig a,.crew-cards li span:not(.av){min-width:0}
+.crew-cards b{display:block}
+.crew-cards small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.final-k span{white-space:nowrap}
+@media (max-width:520px){.crew-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.crew-cards small{letter-spacing:.02em}.crew-cards .igi{display:none}.crew-cards li{padding:10px;gap:10px}.crew-cards li.has-ig{padding:0}.crew-cards li.has-ig a{padding:10px;gap:10px}.av{flex-basis:34px;height:34px;font-size:11px}.crew-cards b{font-size:14px}}
 
 
 /* ============ REVELAÇÃO DO PAGODE (topo) ============ */
@@ -373,6 +377,7 @@ body.nav-shown .daybar{top:var(--navh)}
 .n3 span:nth-child(1){clip-path:inset(0 0 64% 0)}.n3 span:nth-child(2){clip-path:inset(36% 0 36% 0)}.n3 span:nth-child(3){clip-path:inset(64% 0 0 0)}
 .wgrid article:hover .n{color:var(--red)}
 .wgrid h3{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;line-height:1;margin-bottom:14px}
+@media (min-width:861px){.wgrid h3{min-height:2em}}
 .wgrid p{color:var(--mute);max-width:34ch}
 @media (max-width:860px){.wgrid{grid-template-columns:1fr}.wgrid article,.wgrid article+article{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}.wgrid .n{margin-bottom:24px}}
 
