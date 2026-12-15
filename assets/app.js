@@ -33,21 +33,29 @@
   const initials = (n) => n.split(/\s+/).filter((w) => w.length > 2 || /^[A-ZÁ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   // Instagram de cada preletor: só o @ (sem o link). Nome sem @ fica sem link.
   const INSTAGRAM = {
-    'Yudi Tamashiro': 'yuditamashiro',
-    'César Zanoni': 'cesarzanonioficial',
+    'Joel Pereira': 'joelpereira12', 'Pedro Daniel': 'prpedrodaniel', 'Lukao Carvalho': 'lukaocarvalho',
+    'Renan Aguiar': 'prrenanaguiar', 'Adson Belo': 'adsonbelo', 'César Zanoni': 'cesarzanonioficial',
+    'Venceslau Andrade': 'vences_andrade', 'Filipe Levak': 'filipelevak', 'Vinicius Oliveira': 'pastorviniciusoliveira',
+    'Maurício Santa Fe': 'mauriciosantafe', 'Carlos Eduardo': 'prcarloseduardo', 'Jediael': 'jediael.rosa',
+    'Yudi Tamashiro': 'yuditamashiro', 'Davi Gonçalves': 'davigoncalvesjp', 'Geraldo Majella': 'gm.majella',
+    'Rodrigo Moraes': 'prrodrigomoraes', 'Lucio de Paula': 'luciodepaula', 'Israel Willian': 'israelwilian',
+    'Felipe Guedes': 'felipeguedes_ofc', 'Leandro Reis': 'oleandroreis', 'Ricardo Brunelli': 'ricardobrunelli',
+    'Alfredo Lacerda': 'aalfredolacerda',
   };
   const IGI = '<svg class="igi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
-  $('#crewList').innerHTML = NAMES.map((n) => {
-    const ig = INSTAGRAM[n];
-    const inner = `<span class="av" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>${ig ? '@' + ig : 'Preletor'}</small></span>`;
-    return ig
-      ? `<li class="has-ig"><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener" aria-label="Instagram de ${n}">${inner}${IGI}</a></li>`
-      : `<li>${inner}</li>`;
+  // Foto de cada preletor: número do arquivo em assets/p/c/NN.webp (gerado por tools/preletores.py).
+  // Nome sem foto mostra as iniciais.
+  const FOTOS = {};
+  NAMES.forEach((n, i) => { if (n !== 'Jeferson de Lima') FOTOS[n] = pad2(i + 1); }); // Jeferson: sem foto confirmada ainda
+  $('#carTrack').innerHTML = NAMES.map((n, i) => {
+    const ig = INSTAGRAM[n], f = FOTOS[n];
+    const media = f
+      ? `<img src="assets/p/c/${f}.webp" alt="${n}" width="480" height="640" loading="lazy" decoding="async" draggable="false">`
+      : `<span class="pc-ini" aria-hidden="true">${initials(n)}</span>`;
+    const txt = `<span class="pc-n mono">${pad2(i + 1)}</span><span class="pc-txt"><small>Preletor</small><b>${n}</b>${ig ? `<span class="pc-ig">${IGI}@${ig}</span>` : ''}</span>`;
+    const tag = ig ? `a class="pc-in" href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener" aria-label="${n} no Instagram"` : 'div class="pc-in"';
+    return `<li class="pc" aria-label="${i + 1} de ${NAMES.length}"><${tag}>${media}${txt}</${tag.split(' ')[0]}></li>`;
   }).join('');
-  const srcs = Array.from({ length: 22 }, (_, i) => `assets/p/${pad2(i + 1)}.jpg`);
-  srcs.splice(3, 0, 'assets/img/evento-1-m.webp'); srcs.splice(12, 0, 'assets/img/evento-2-m.webp');
-  const pics = srcs.map((src) => `<div class="pic"><img src="${src}" alt="" loading="lazy" decoding="async"></div>`).join('');
-  $('#strip').innerHTML = pics + pics;
   // créditos das fotos
   const CR = window.CREDITOS || [];
   $('#creditsList').innerHTML = CR.map((c) => `<li>${c.lugar}: <a href="${c.page}" target="_blank" rel="noopener">${c.autor || 'Wikimedia Commons'}</a> · ${c.lic}</li>`).join('');
@@ -318,8 +326,56 @@
   const tc = $('#tc'); let fr = 0, tcOn = false;
   new IntersectionObserver(([e]) => { tcOn = e.isIntersecting; }).observe(tc);
   setInterval(() => { fr++; if (!tcOn) return; const s = Math.floor(fr / 24); tc.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, fr % 24].map(pad2).join(':'); }, 1000 / 24);
-  // colunas de retratos param quando saem da tela
-  new IntersectionObserver(([e]) => { $('.crew-strip').classList.toggle('is-off', !e.isIntersecting); }, { rootMargin: '100px' }).observe($('.crew-strip'));
+  // carrossel dos preletores: loop infinito, arrastar com inércia, deforma com a velocidade
+  (() => {
+    const car = $('#car'), track = $('#carTrack'), cards = $$('.pc', track), imgs = cards.map((c) => c.querySelector('img'));
+    const bar = $('#carProg'), N = cards.length;
+    let cw = 1, total = 1, vw = 1, x = 0, target = 0, last = 0, on = false, raf = 0, hover = false, drag = null, dragged = false, t0 = 0;
+    const wrap = (v) => ((v % total) + total) % total;
+    const measure = () => { cw = cards[0].offsetWidth || 1; total = cw * N; vw = car.clientWidth; };
+    const SPEED = reduce ? 0 : 26; // px por segundo
+    function frame(t) {
+      const dt = Math.min(0.05, (t - (t0 || t)) / 1000); t0 = t;
+      if (!drag) target -= SPEED * (hover ? 0.25 : 1) * dt;
+      x += (target - x) * (drag ? 0.35 : 0.09);
+      const v = x - last; last = x;
+      const sk = Math.max(-7, Math.min(7, v * 0.45)), sc = 1 - Math.min(0.06, Math.abs(v) * 0.004);
+      for (let i = 0; i < N; i++) {
+        let p = wrap(i * cw + x + cw) - cw; // de -cw até total-cw
+        cards[i].style.transform = `translate3d(${p}px,0,0) skewX(${sk}deg) scale(${sc})`;
+        if (imgs[i] && p > -cw && p < vw) imgs[i].style.transform = `translate3d(${((p + cw / 2) / vw - 0.5) * -14}%,0,0) scale(1.18)`;
+      }
+      bar.style.transform = `translateX(${(wrap(-x) / total) * 733}%)`;
+      raf = on ? requestAnimationFrame(frame) : 0;
+    }
+    const start = () => { if (!raf && on) { t0 = 0; raf = requestAnimationFrame(frame); } };
+    measure(); frame(performance.now());
+    addEventListener('resize', () => { measure(); });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; start(); }, { rootMargin: '120px' }).observe(car);
+    car.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    car.addEventListener('pointerleave', () => { hover = false; });
+    car.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, t: target, id: e.pointerId, moved: false, lx: e.clientX, v: 0 }; dragged = false; });
+    car.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(e.clientY - drag.y) > 10 && Math.abs(dx) < 10) { drag = null; return; } // rolagem vertical
+        if (Math.abs(dx) < 6) return;
+        drag.moved = dragged = true; car.setPointerCapture(e.pointerId); car.classList.add('is-drag');
+      }
+      drag.v = e.clientX - drag.lx; drag.lx = e.clientX;
+      target = drag.t + dx * 1.15;
+    });
+    const up = () => { if (!drag) return; if (drag.moved) target += drag.v * 14; drag = null; car.classList.remove('is-drag'); };
+    car.addEventListener('pointerup', up); car.addEventListener('pointercancel', up);
+    car.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    car.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); target -= e.deltaX; } }, { passive: false });
+    const step = (d) => { target = Math.round(target / cw) * cw - d * cw; };
+    $('#carPrev').addEventListener('click', () => step(-1));
+    $('#carNext').addEventListener('click', () => step(1));
+    car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+    $('#carHint').textContent = matchMedia('(hover:hover)').matches ? 'Arraste ou use as setas' : 'Deslize para ver todos';
+  })();
 
   /* ================= SEM GSAP: versão estática ================= */
   const tour = $('#roteiro');
@@ -431,11 +487,7 @@
     });
     $$('.stat .num').forEach((el) => gsap.from(el, { yPercent: 60, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
     // preletores: cartões entram em leque, faixa de retratos desliza
-    ScrollTrigger.batch('#crewList li', {
-      start: 'top 94%', once: true,
-      onEnter: (els) => gsap.from(els, { y: 26, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04, clearProps: 'transform' })
-    });
-    gsap.from('.crew-strip', { xPercent: 12, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.crew-strip', start: 'top 90%', once: true } });
+    gsap.from($$('.pc-in'), { yPercent: 18, opacity: 0, rotate: 2, duration: 1.2, ease: 'expo.out', stagger: 0.05, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#car', start: 'top 85%', once: true } });
     // 一 二 三: uma animação diferente para cada traço
     kanjiStrokes();
     // cronograma: cabeçalho e painel
