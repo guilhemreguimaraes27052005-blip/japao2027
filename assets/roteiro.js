@@ -15,12 +15,12 @@ window.ROTEIRO = [
     hl:"Odaiba e Chinatown ficam para o fim da tarde e a noite.",
     note:"" },
 
-  { stop:"Evento", date:"24/04", wd:"Sábado", city:"Evento em Nagoya", sub:"Pastores e empresários · louvor com Gabriela Rocha",
+  { stop:"Show", date:"24/04", wd:"Sábado", city:"Show de Gabriela Rocha", sub:"Nagoya · evento para pastores e empresários",
     route:["tokyo","nagoya","minokamo"],
     imgs:[{src:"cha",cap:"Cerimônia do chá"}],
-    items:[["06h00","Saída de Tóquio"],["10h30–12h00","Chegada estimada a Nagoya"],["A confirmar","Evento para pastores e empresários em Nagoya, com louvor de Gabriela Rocha"],["Após evento","Traslado para Minokamo"],["19h00–21h00","Jantar com o prefeito e atividade cultural"],["Após jantar","Pernoite no Marriott, Minokamo"]],
-    hl:"Experiência cultural: encontro com monge budista ou cerimônia do chá.",
-    note:"A escolha e o formato com o jantar dependem de confirmação." },
+    items:[["06h00","Saída de Tóquio"],["10h30–12h00","Chegada estimada a Nagoya"],["Horário a definir","Show de Gabriela Rocha em Nagoya, no evento para pastores e empresários"],["Após evento","Traslado para Minokamo"],["19h00–21h00","Jantar com o prefeito e atividade cultural"],["Após jantar","Pernoite no Marriott, Minokamo"]],
+    hl:"Show de Gabriela Rocha no dia 24. Horário ainda a definir.",
+    note:"Experiência cultural (monge budista ou cerimônia do chá) e o formato com o jantar dependem de confirmação." },
 
   { stop:"Nagoya", date:"25/04", wd:"Domingo", city:"Nagoya", sub:"Compras premium e jantar Wagyu A5",
     route:["minokamo","nagoya","minokamo"],
