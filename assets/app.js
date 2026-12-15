@@ -76,6 +76,8 @@
 
   /* ================= ROLAGEM SUAVE + NAV ================= */
   let lenis = null;
+  // enquanto a entrada do topo roda, a rolagem fica travada; esta função termina a entrada na hora
+  let introLock = null;
   if (G && Lenis && !reduce) {
     lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
     window.__lenis = lenis;
@@ -98,6 +100,7 @@
     if (!el) return;
     e.preventDefault();
     closeMenu();
+    introLock && introLock();
     scrollToEl(el === document.body ? 0 : el);
   });
 
@@ -117,7 +120,7 @@
   function closeMenu() {
     if (!menu.classList.contains('is-open')) return;
     menu.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-hidden', 'true');
-    lenis && lenis.start();
+    lenis && !introLock && lenis.start();
   }
   burger.addEventListener('click', () => {
     const open = !menu.classList.contains('is-open');
@@ -541,7 +544,7 @@
       .to('.kana', { yPercent: -40, opacity: 0, duration: 0.3 }, 0)
     // 2) o sol perde a foto e vira o disco vermelho puro, indo para o topo do pagode
       .to('#sun img', { opacity: 0, duration: 0.3 }, 0.1)
-      .set('.stage', { mixBlendMode: 'multiply' }, 0.34)
+      .set('.stage', { mixBlendMode: 'multiply' }, 0.72)
       .to('#sun', { x: () => T.x, y: () => T.y, scale: () => T.s, duration: 0.6, ease: 'power2.inOut' }, 0.12)
     // 3) a rua de Kyoto se revela em círculo a partir do sol
       .fromTo('#reveal', { clipPath: () => `circle(0% at ${T.px}% ${T.py}%)` }, { clipPath: () => `circle(150% at ${T.px}% ${T.py}%)`, duration: 0.6, ease: 'power2.in' }, 0.2)
@@ -609,9 +612,22 @@
     scrollTo(0, 0);
     // a entrada do topo já nasce pausada (esconde os elementos por trás das portas)
     const intro = heroIntro(true).pause();
+    // a rolagem só é liberada quando o efeito do topo já existe (antes dava um salto se a pessoa rolasse durante a entrada)
+    const KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home']);
+    const EVTS = ['wheel', 'touchmove', 'keydown'];
+    const hurry = (e) => { if (e.type === 'keydown' && !KEYS.has(e.key)) return; intro.timeScale(6); };
+    const finish = () => {
+      if (!introLock) return;
+      introLock = null;
+      EVTS.forEach((t) => removeEventListener(t, hurry));
+      heroScroll(); ScrollTrigger.refresh();
+      lenis && !menu.classList.contains('is-open') && lenis.start();
+      if (hashDay) scrollToEl($('#cronograma'));
+    };
+    introLock = () => intro.progress(1);
     const go = () => {
-      intro.play().eventCallback('onComplete', () => { heroScroll(); ScrollTrigger.refresh(); });
-      if (hashDay) setTimeout(() => scrollToEl($('#cronograma')), 900);
+      EVTS.forEach((t) => addEventListener(t, hurry, { passive: true }));
+      intro.play().eventCallback('onComplete', finish);
       ScrollTrigger.refresh();
     };
     lenis && lenis.stop();
@@ -649,7 +665,7 @@
         .to(stage, { x: () => F.x, y: () => F.y, scale: () => F.s, duration: 1.15, ease: 'expo.inOut' }, 2.55)
         .add(go, 3.1)
         .to(stage, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 3.55)
-        .add(() => { loader.remove(); lenis && lenis.start(); });
+        .add(() => loader.remove());
     };
     // espera a fonte japonesa (no máximo 1,2 s) para o traço do 日本 sair na letra certa
     const fontOk = document.fonts && document.fonts.load ? document.fonts.load('900 100px "Noto Serif JP"', '日本ようこそ') : Promise.resolve();
