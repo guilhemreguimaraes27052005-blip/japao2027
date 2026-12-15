@@ -31,8 +31,22 @@
 
   // preletores: cartões compactos com iniciais + faixa de retratos
   const initials = (n) => n.split(/\s+/).filter((w) => w.length > 2 || /^[A-ZÁ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  $('#crewList').innerHTML = NAMES.map((n) => `<li><span class="av" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>Preletor</small></span></li>`).join('');
-  const pics = Array.from({ length: 22 }, (_, i) => `<div class="pic"><img src="assets/p/${pad2(i + 1)}.jpg" alt="" loading="lazy" decoding="async"></div>`).join('');
+  // Instagram de cada preletor: só o @ (sem o link). Nome sem @ fica sem link.
+  const INSTAGRAM = {
+    'Yudi Tamashiro': 'yuditamashiro',
+    'César Zanoni': 'cesarzanonioficial',
+  };
+  const IGI = '<svg class="igi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
+  $('#crewList').innerHTML = NAMES.map((n) => {
+    const ig = INSTAGRAM[n];
+    const inner = `<span class="av" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>${ig ? '@' + ig : 'Preletor'}</small></span>`;
+    return ig
+      ? `<li class="has-ig"><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener" aria-label="Instagram de ${n}">${inner}${IGI}</a></li>`
+      : `<li>${inner}</li>`;
+  }).join('');
+  const srcs = Array.from({ length: 22 }, (_, i) => `assets/p/${pad2(i + 1)}.jpg`);
+  srcs.splice(3, 0, 'assets/img/evento-1-m.webp'); srcs.splice(12, 0, 'assets/img/evento-2-m.webp');
+  const pics = srcs.map((src) => `<div class="pic"><img src="${src}" alt="" loading="lazy" decoding="async"></div>`).join('');
   $('#strip').innerHTML = pics + pics;
   // créditos das fotos
   const CR = window.CREDITOS || [];
@@ -420,9 +434,6 @@
       onEnter: (els) => gsap.from(els, { y: 26, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04, clearProps: 'transform' })
     });
     gsap.from('.crew-strip', { xPercent: 12, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.crew-strip', start: 'top 90%', once: true } });
-    // evento: fotos se cruzam com a rolagem
-    gsap.fromTo('.ev-ph--a', { yPercent: 8 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.event', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.ev-ph--b', { yPercent: -4 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.event', start: 'top bottom', end: 'bottom top', scrub: true } });
     // 一 二 三: uma animação diferente para cada traço
     kanjiStrokes();
     // cronograma: cabeçalho e painel
