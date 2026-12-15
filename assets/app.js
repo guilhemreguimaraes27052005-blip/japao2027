@@ -118,7 +118,7 @@
     if (!open) return closeMenu();
     menu.classList.add('is-open'); burger.setAttribute('aria-expanded', 'true'); menu.setAttribute('aria-hidden', 'false');
     lenis && lenis.stop();
-    if (G) gsap.from($$('li', menu), { yPercent: 80, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out', delay: 0.2 });
+    if (G) gsap.fromTo($$('li', menu), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.9, ease: 'expo.out', delay: 0.2, overwrite: true });
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
@@ -168,7 +168,7 @@
     showImg(0, true);
   }
 
-  let cur = -1;
+  let cur = -1, tlm = null;
   function render(i) {
     const d = R[i];
     $('#dn').textContent = pad2(i + 1);
@@ -192,7 +192,9 @@
     $('#next b').textContent = i < N - 1 ? R[i + 1].city : '—';
     // entrada
     if (G && !reduce) {
-      const tlm = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      // termina a animação anterior antes de começar outra (evita blocos presos meio apagados)
+      if (tlm) tlm.progress(1).kill();
+      tlm = gsap.timeline({ defaults: { ease: 'expo.out' } });
       tlm.from('#dn', { yPercent: 100, duration: 0.9 })
         .from(['#dt', '#ds'], { y: 30, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.05)
         .from('.tl-line', { scaleY: 0, duration: 1.2, ease: 'power3.inOut' }, 0.1)
