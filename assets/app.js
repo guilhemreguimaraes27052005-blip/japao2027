@@ -281,16 +281,17 @@
       telefone: (v) => v.replace(/\D/g, '').length >= 10 || 'Informe o telefone com DDD.',
       email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'E-mail inválido.',
       cidade: (v) => v.trim().length > 1 || 'Informe a cidade.',
-      estado: (v) => !!v || 'Selecione o estado.'
+      estado: (v) => !!v || 'Selecione o estado.',
+      aceite: (v, el) => el.checked || 'Para continuar, aceite a Política de Privacidade.'
     };
     function check(el) {
       const r = rules[el.name]; if (!r) return true;
-      const ok = r(el.value), msg = ok === true ? '' : ok;
-      el.setAttribute('aria-invalid', !!msg); el.parentElement.querySelector('small').textContent = msg;
+      const ok = r(el.value, el), msg = ok === true ? '' : ok;
+      el.setAttribute('aria-invalid', !!msg); el.closest('.field').querySelector('small').textContent = msg;
       return !msg;
     }
     $$('input,select', form).forEach((el) => {
-      el.addEventListener('blur', () => el.value && check(el));
+      el.addEventListener('blur', () => el.type !== 'checkbox' && el.value && check(el));
       el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && check(el));
       el.addEventListener('change', () => el.getAttribute('aria-invalid') === 'true' && check(el));
     });
@@ -301,7 +302,7 @@
       const els = $$('input,select', form);
       const bad = els.filter((el) => el.name !== 'empresa' && !check(el));
       if (bad.length) { bad[0].focus(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
-      const data = Object.fromEntries(els.map((el) => [el.name, el.value.trim()]));
+      const data = Object.fromEntries(els.filter((el) => el.type !== 'checkbox').map((el) => [el.name, el.value.trim()]));
       Object.assign(data, { pessoas: qtd, valor_por_pessoa: preco(), total: qtd * preco(), enviado_em: new Date().toISOString() });
       const btn = form.querySelector('.submit'); btn.disabled = true;
       try {

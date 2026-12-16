@@ -445,6 +445,14 @@ body.nav-shown .daybar{top:var(--navh)}
 .done p{max-width:44ch;font-size:17px}
 .done p a{text-decoration:underline}
 .done .btn{background:var(--ink)}
+.field .check{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-family:var(--wide);font-size:14px;letter-spacing:0;text-transform:none;line-height:1.45;color:rgba(11,12,12,.78)}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;border:1.5px solid rgba(11,12,12,.35);border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.check input::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;rotate:-45deg;translate:0 -1px;opacity:0}
+.check input:checked{background:var(--red);border-color:var(--red)}
+.check input:checked::after{opacity:1}
+.check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.check input[aria-invalid=true]{border-color:var(--red);background:#fff6f5}
+.check a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:960px){.sgrid{grid-template-columns:1fr}.offer{position:static}}
 @media (max-width:600px){.form{grid-template-columns:1fr}.qty{grid-template-columns:1fr}.total{text-align:left}}
@@ -460,6 +468,11 @@ body.nav-shown .daybar{top:var(--navh)}
 .foot{position:relative;margin-top:clamp(90px,14vw,190px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px var(--pad);border-top:1px solid rgba(255,255,255,.2);background:rgba(11,12,12,.45)}
 .support{display:flex;align-items:center;gap:14px}
 .support img{height:40px;mix-blend-mode:screen}
+.foot .legal{flex:1 0 100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:var(--mute);font-size:11px}
+.foot .legal nav{display:flex;gap:10px 20px;flex-wrap:wrap}
+.foot .legal a{text-decoration:none}
+.foot .legal a:hover{color:var(--paper)}
+@media (max-width:600px){.foot .legal{flex-direction:column;align-items:flex-start}}
 
 /* ============ MOBILE ============ */
 @media (max-width:600px){
