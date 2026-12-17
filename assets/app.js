@@ -404,10 +404,7 @@
       // frase da visão geral: palavras acendem com a rolagem
       // aria 'none': o texto continua sendo lido normalmente (um <p> não pode ter aria-label).
       // O efeito só é montado quando a frase se aproxima da tela, então ela nunca fica apagada para quem chega pelo topo.
-      near('#statement', () => SplitText.create('#statement', {
-        type: 'words', autoSplit: true, aria: 'none',
-        onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } })
-      }));
+      // (o efeito da frase de abertura é montado em statementFx, depois que o topo é fixado)
       // título final letra a letra
       near('#finalTitle', () => SplitText.create('#finalTitle', {
         type: 'chars', autoSplit: true,
@@ -450,6 +447,16 @@
       sec && ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
     });
     });
+  }
+
+  // frase da visão geral: palavras acendem com a rolagem. Só é montada depois que o topo está fixado
+  // (antes disso, no celular, a frase fica logo abaixo da dobra e apareceria apagada ao carregar).
+  function statementFx() {
+    if (!SplitText) return;
+    ScrollTrigger.create({ trigger: '#statement', start: 'top bottom+=300', once: true, onEnter: () => SplitText.create('#statement', {
+      type: 'words', autoSplit: true, aria: 'none',
+      onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } })
+    }) });
   }
 
   /* ================= TRAÇOS 一 二 三 =================
@@ -609,7 +616,7 @@
       introLock = null;
       EVTS.forEach((t) => removeEventListener(t, hurry));
       revealsReady.then(() => {
-        heroScroll(); ScrollTrigger.refresh();
+        heroScroll(); ScrollTrigger.refresh(); statementFx();
         lenis && !menu.classList.contains('is-open') && lenis.start();
         if (hashDay) scrollToEl($('#cronograma'));
       });
