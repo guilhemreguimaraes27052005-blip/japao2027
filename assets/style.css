@@ -1,4 +1,5 @@
 [hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 :root{
   --ink:#0b0c0c; --ink-2:#141616; --line:rgba(236,230,216,.14);
   --paper:#ece6d8; --paper-2:#e2dac8; --mute:rgba(236,230,216,.58);
@@ -234,8 +235,9 @@ body.nav-shown .daybar{top:var(--navh)}
 .d-num .mono{color:var(--mute);text-align:right}
 .d-title{font-size:clamp(36px,5vw,80px);margin-top:18px}
 .d-sub{color:var(--mute);font-size:clamp(16px,1.3vw,19px);margin-top:12px}
-.tl{list-style:none;margin-top:clamp(26px,3vw,40px);position:relative}
-.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tl-wrap{position:relative;margin-top:clamp(26px,3vw,40px)}
+.tl{list-style:none;position:relative}
+.tl-wrap::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
 .tl-line{position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--red);transform-origin:top}
 .tl li{position:relative;display:grid;grid-template-columns:132px 1fr;gap:16px;padding:13px 0 13px 30px;border-bottom:1px solid rgba(236,230,216,.07);transition:background .3s}
 .tl li::before{content:"";position:absolute;left:0;top:18px;width:11px;height:11px;border-radius:50%;background:var(--ink-2);border:2px solid var(--red);transition:background .3s,border-color .3s}
@@ -501,3 +503,20 @@ body.nav-shown .daybar{top:var(--navh)}
 .done .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.6)}
 :root{color-scheme:dark}
 
+
+/* ============ DÚVIDAS (FAQ) ============ */
+.faq{padding-block:clamp(70px,10vw,140px)}
+.faq h2{margin-bottom:clamp(40px,6vw,80px)}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary h3{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(18px,1.9vw,28px);letter-spacing:-.02em;line-height:1.05;transition:color .3s}
+.faq summary:hover h3,.faq details[open] summary h3{color:var(--yellow)}
+.faq summary i{position:relative;flex:0 0 auto;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:currentColor;translate:-50% -50%}
+.faq summary i::after{rotate:90deg;transition:rotate .4s var(--ease)}
+.faq details[open] summary i{background:var(--red);border-color:var(--red);transform:rotate(180deg)}
+.faq details[open] summary i::after{rotate:0deg}
+.faq summary:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+.faq details p{color:var(--mute);max-width:68ch;font-size:clamp(15px,1.2vw,18px);padding:0 0 28px}

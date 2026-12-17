@@ -9,7 +9,8 @@
     endpoint: ''               // opcional: Google Apps Script que também salva numa planilha (backend/COMO-CONFIGURAR.md)
   };
   const PRECO = { lote1: 28000, lote2: 33000, prazo: new Date('2026-12-22T23:59:59-03:00') };
-  const NAMES = ['Joel Pereira', 'Pedro Daniel', 'Lukao Carvalho', 'Renan Aguiar', 'Adson Belo', 'César Zanoni', 'Venceslau Andrade', 'Filipe Levak', 'Vinicius Oliveira', 'Maurício Santa Fe', 'Carlos Eduardo', 'Jediael', 'Yudi Tamashiro', 'Davi Gonçalves', 'Geraldo Majella', 'Rodrigo Moraes', 'Lucio de Paula', 'Israel Willian', 'Jeferson de Lima', 'Felipe Guedes', 'Leandro Reis', 'Ricardo Brunelli', 'Alfredo Lacerda', 'Rennan Bellas', 'Daniel Luzolo'];
+  // preletores e Instagram ficam em roteiro.js (window.PRELETORES)
+  const NAMES = (window.PRELETORES || []).map((p) => p[0]);
 
   /* ---------------- HELPERS ---------------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -19,6 +20,8 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR');
   const R = window.ROTEIRO || [], P = window.PLACES || {}, N = R.length;
+  // divide a inicialização em tarefas curtas: o navegador pinta e responde entre uma e outra
+  const steps = (...fns) => new Promise((done) => { const next = () => { const f = fns.shift(); if (!f) return done(); f(); setTimeout(next, 0); }; setTimeout(next, 0); });
   const { gsap, ScrollTrigger, SplitText, Lenis } = window;
   const G = !!(gsap && ScrollTrigger);
   if (G) gsap.registerPlugin(ScrollTrigger, ...(SplitText ? [SplitText] : []));
@@ -29,27 +32,10 @@
   const fill = (el, arr) => { const s = arr.map((t) => `<span>${t}</span>`).join(''); el.innerHTML = s + s; };
   fill($('#mq1'), NAMES); fill($('#mq2'), cities);
 
-  // preletores: cartões compactos com iniciais + faixa de retratos
-  const initials = (n) => n.split(/\s+/).filter((w) => w.length > 2 || /^[A-ZÁ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  // Instagram de cada preletor (só o @). Nome sem @ fica sem link.
-  const INSTAGRAM = {
-    'Joel Pereira': 'joelpereira12', 'Pedro Daniel': 'prpedrodaniel', 'Lukao Carvalho': 'lukaocarvalho',
-    'Renan Aguiar': 'prrenanaguiar', 'Adson Belo': 'adsonbelo', 'César Zanoni': 'cesarzanonioficial',
-    'Venceslau Andrade': 'vences_andrade', 'Filipe Levak': 'filipelevak', 'Vinicius Oliveira': 'pastorviniciusoliveira',
-    'Maurício Santa Fe': 'mauriciosantafe', 'Carlos Eduardo': 'prcarloseduardo', 'Jediael': 'jediael.rosa',
-    'Yudi Tamashiro': 'yuditamashiro', 'Davi Gonçalves': 'davigoncalvesjp', 'Geraldo Majella': 'gm.majella',
-    'Rodrigo Moraes': 'prrodrigomoraes', 'Lucio de Paula': 'luciodepaula', 'Israel Willian': 'israelwilian',
-    'Felipe Guedes': 'felipeguedes_ofc', 'Leandro Reis': 'oleandroreis', 'Ricardo Brunelli': 'ricardobrunelli',
-    'Alfredo Lacerda': 'aalfredolacerda', 'Rennan Bellas': 'rennanbellas', 'Daniel Luzolo': 'manuel_daniel_oficial',
-  };
-  const IGI = '<svg class="igi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
-  $('#crewList').innerHTML = NAMES.map((n) => {
-    const ig = INSTAGRAM[n];
-    const inner = `<span class="av" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>${ig ? '@' + ig : 'Preletor'}</small></span>`;
-    return ig
-      ? `<li class="has-ig"><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener" aria-label="Instagram de ${n}">${inner}${IGI}</a></li>`
-      : `<li>${inner}</li>`;
-  }).join('');
+  // preletores: o HTML já vem pronto no index.html (pré-renderizado por scripts/prerender.mjs,
+  // para buscadores e IAs lerem sem JavaScript). Só monta aqui se estiver vazio.
+  const crewList = $('#crewList');
+  if (!crewList.children.length) crewList.innerHTML = window.crewHTML ? window.crewHTML() : '';
   // um retrato por preletor (fotos dos perfis), na mesma ordem da lista
   const srcs = Array.from({ length: 24 }, (_, i) => `assets/p/${pad2(i + 1)}.jpg`);
   const pics = srcs.map((src) => `<div class="pic"><img src="${src}" alt="" loading="lazy" decoding="async"></div>`).join('');
@@ -64,15 +50,7 @@
 
   // cards do roteiro
   const days = $('#days');
-  days.innerHTML = R.map((d, i) => `<a class="day" href="#cronograma" data-day="${i}" data-cursor="ver dia">
-      <div class="day-img"><img src="assets/img/${d.imgs[0].src}-m.webp" srcset="assets/img/${d.imgs[0].src}-m.webp 800w, assets/img/${d.imgs[0].src}-l.webp 1600w" sizes="(max-width:980px) 80vw, 420px" alt="${d.imgs[0].cap}" loading="lazy" decoding="async" draggable="false"></div>
-      <span class="day-n" aria-hidden="true">${pad2(i + 1)}</span>
-      <div class="day-in">
-        <span class="mono">${d.wd.slice(0, 3)} · ${d.date}</span>
-        <div><h3>${d.city}</h3><p>${d.sub}</p><span class="mono go">Ver horários →</span></div>
-      </div></a>`).join('') +
-    `<div class="day-end"><b>Tudo <em>dia a dia.</em></b><a class="btn btn-lg" href="#cronograma" data-magnetic>Abrir cronograma
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></div>`;
+  if (!days.children.length) days.innerHTML = window.daysHTML ? window.daysHTML() : '';
 
   /* ================= ROLAGEM SUAVE + NAV ================= */
   let lenis = null;
@@ -183,7 +161,7 @@
     $('#dn').textContent = pad2(i + 1);
     $('#dd').textContent = `${d.wd} · ${d.date}`;
     $('#dt').textContent = d.city; $('#ds').textContent = d.sub;
-    tl.innerHTML = '<span class="tl-line"></span>' + d.items.map(([t, x]) => `<li><span class="t">${t}</span><span class="x">${x}</span></li>`).join('');
+    tl.innerHTML = d.items.map(([t, x]) => `<li><span class="t">${t}</span><span class="x">${x}</span></li>`).join('');
     $('#hl').textContent = d.hl; $('#note').textContent = d.note; $('#note').hidden = !d.note;
     buildGallery(d);
     // rota
@@ -241,7 +219,7 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) setDay(Math.min(N - 1, Math.max(0, cur + (dx < 0 ? 1 : -1))));
   }, { passive: true });
   const hashDay = location.hash.match(/dia-(\d)/);
-  setDay(hashDay ? Math.min(N, Math.max(1, +hashDay[1])) - 1 : 0);
+  setTimeout(() => setDay(hashDay ? Math.min(N, Math.max(1, +hashDay[1])) - 1 : 0), 0);
 
   /* ================= INSCRIÇÃO ================= */
   (function () {
@@ -256,6 +234,7 @@
       const ms = PRECO.prazo - new Date();
       if (ms <= 0) {
         $('#lote').textContent = 'Valor atual'; $('#price').textContent = brl(PRECO.lote2);
+        const hm = $('#heroLote'); if (hm) { hm.previousElementSibling.textContent = 'Valor'; hm.textContent = brl(PRECO.lote2) + ' por pessoa'; }
         cd.hidden = true; $('#nextprice').hidden = true; updateTotal(); return false;
       }
       const s = Math.floor(ms / 1000), u = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
@@ -302,7 +281,9 @@
       const els = $$('input,select', form);
       const bad = els.filter((el) => el.name !== 'empresa' && !check(el));
       if (bad.length) { bad[0].focus(); form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); return; }
-      const data = Object.fromEntries(els.filter((el) => el.type !== 'checkbox').map((el) => [el.name, el.value.trim()]));
+      // campo-isca: robôs preenchem, pessoas não veem. Finge sucesso e não gera nada.
+      if ($('#f-empresa').value.trim()) { form.hidden = true; $('#done').hidden = false; return; }
+      const data = Object.fromEntries(els.filter((el) => el.type !== 'checkbox' && el.name !== 'empresa').map((el) => [el.name, el.value.trim()]));
       Object.assign(data, { pessoas: qtd, valor_por_pessoa: preco(), total: qtd * preco(), enviado_em: new Date().toISOString() });
       const btn = form.querySelector('.submit'); btn.disabled = true;
       try {
@@ -411,25 +392,29 @@
 
   /* ================= REVEALS ================= */
   function setupReveals() {
+    return steps(() => {
     // títulos linha a linha
     if (SplitText) {
-      $$('[data-split]').forEach((el) => {
-        SplitText.create(el, {
-          type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
-          onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
-        });
-      });
+      // cada título só é dividido quando chega perto da tela (dividir todos de uma vez travava a abertura)
+      const near = (el, fn) => ScrollTrigger.create({ trigger: el, start: 'top bottom+=300', once: true, onEnter: fn });
+      $$('[data-split]').forEach((el) => near(el, () => SplitText.create(el, {
+        type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
+        onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+      })));
       // frase da visão geral: palavras acendem com a rolagem
-      SplitText.create('#statement', {
-        type: 'words', autoSplit: true,
+      // aria 'none': o texto continua sendo lido normalmente (um <p> não pode ter aria-label).
+      // O efeito só é montado quando a frase se aproxima da tela, então ela nunca fica apagada para quem chega pelo topo.
+      near('#statement', () => SplitText.create('#statement', {
+        type: 'words', autoSplit: true, aria: 'none',
         onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } })
-      });
+      }));
       // título final letra a letra
-      SplitText.create('#finalTitle', {
+      near('#finalTitle', () => SplitText.create('#finalTitle', {
         type: 'chars', autoSplit: true,
         onSplit: (self) => gsap.from(self.chars, { yPercent: 100, opacity: 0, rotate: 8, duration: 1, ease: 'expo.out', stagger: 0.025, scrollTrigger: { trigger: '#finalTitle', start: 'top 85%', once: true } })
-      });
+      }));
     }
+    }, () => {
     // blocos
     gsap.set('[data-reveal]', { opacity: 0 });
     ScrollTrigger.batch('[data-reveal]', {
@@ -442,12 +427,14 @@
       gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(p, '0'); } });
     });
     $$('.stat .num').forEach((el) => gsap.from(el, { yPercent: 60, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+    }, () => {
     // preletores: cartões entram em leque, faixa de retratos desliza
     ScrollTrigger.batch('#crewList li', {
       start: 'top 94%', once: true,
       onEnter: (els) => gsap.from(els, { y: 26, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.04, clearProps: 'transform' })
     });
     gsap.from('.crew-strip', { xPercent: 12, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.crew-strip', start: 'top 90%', once: true } });
+    }, () => {
     // 一 二 三: uma animação diferente para cada traço
     kanjiStrokes();
     // cronograma: cabeçalho e painel
@@ -461,6 +448,7 @@
     $$('.nav-links a').forEach((a) => {
       const sec = $(a.getAttribute('href'));
       sec && ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
+    });
     });
   }
 
@@ -509,9 +497,8 @@
   });
 
   /* ================= HERO ================= */
-  const h1 = $('#heroTitle');
-  h1.innerHTML = [...h1.textContent].map((c) => `<span class="ch">${c}</span>`).join('');
-  h1.setAttribute('aria-label', 'Japão');
+  const h1w = $('#heroTitle .w');
+  h1w.innerHTML = [...h1w.textContent].map((c) => `<span class="ch" aria-hidden="true">${c}</span>`).join('') + '<span class="sr-only">Japão</span>';
 
   // ponto do pagode (fração da imagem) onde o sol vermelho pousa, como na referência
   const PAGODA = { desk: { x: 0.342, y: 0.16, pos: [0.5, 0] }, mob: { x: 0.5, y: 0.16, pos: [0.5, 0] } };
@@ -600,7 +587,7 @@
      3) "ようこそ、日本へ" sobe  4) o sol se enche  5) portas shoji se abrem e o sol
      voa até o sol da página, que assume a cena */
   function start() {
-    setupReveals();
+    const revealsReady = setupReveals();
     window.__appReady = true;
     const loader = $('#loader');
     if (reduce) {
@@ -621,9 +608,11 @@
       if (!introLock) return;
       introLock = null;
       EVTS.forEach((t) => removeEventListener(t, hurry));
-      heroScroll(); ScrollTrigger.refresh();
-      lenis && !menu.classList.contains('is-open') && lenis.start();
-      if (hashDay) scrollToEl($('#cronograma'));
+      revealsReady.then(() => {
+        heroScroll(); ScrollTrigger.refresh();
+        lenis && !menu.classList.contains('is-open') && lenis.start();
+        if (hashDay) scrollToEl($('#cronograma'));
+      });
     };
     introLock = () => intro.progress(1);
     const go = () => {
@@ -680,6 +669,9 @@
     const count = innerWidth < 700 ? (weak ? 18 : 28) : (weak ? 40 : 64);
     const load = () => import('./petals.js').then((m) => m.initPetals($('#petals'), { count, mouse, progress: () => window.__heroProgress || 0 }))
       .catch((err) => console.warn('Pétalas 3D indisponíveis', err));
-    setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1500 }) : load()), 1200);
+    // three.js (~200 KB) só carrega quando a pessoa interage: a página abre leve e as pétalas surgem no primeiro gesto
+    const EV = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+    const kick = () => { EV.forEach((t) => removeEventListener(t, kick)); ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 600 }) : setTimeout(load, 50)); };
+    EV.forEach((t) => addEventListener(t, kick, { passive: true, once: true }));
   }
 })();

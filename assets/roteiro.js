@@ -58,6 +58,19 @@ window.ROTEIRO = [
     note:"Retorno via Doha com base na passagem atual. A visita da manhã depende do local do hotel e do trânsito." }
 ];
 
+/* Preletores, na ordem dos retratos (assets/p/01.jpg ...). Segundo campo: @ do Instagram (vazio = sem link). */
+window.PRELETORES = [
+  ["Joel Pereira","joelpereira12"],["Pedro Daniel","prpedrodaniel"],["Lukao Carvalho","lukaocarvalho"],
+  ["Renan Aguiar","prrenanaguiar"],["Adson Belo","adsonbelo"],["César Zanoni","cesarzanonioficial"],
+  ["Venceslau Andrade","vences_andrade"],["Filipe Levak","filipelevak"],["Vinicius Oliveira","pastorviniciusoliveira"],
+  ["Maurício Santa Fe","mauriciosantafe"],["Carlos Eduardo","prcarloseduardo"],["Jediael","jediael.rosa"],
+  ["Yudi Tamashiro","yuditamashiro"],["Davi Gonçalves","davigoncalvesjp"],["Geraldo Majella","gm.majella"],
+  ["Rodrigo Moraes","prrodrigomoraes"],["Lucio de Paula","luciodepaula"],["Israel Willian","israelwilian"],
+  ["Jeferson de Lima",""],["Felipe Guedes","felipeguedes_ofc"],["Leandro Reis","oleandroreis"],
+  ["Ricardo Brunelli","ricardobrunelli"],["Alfredo Lacerda","aalfredolacerda"],["Rennan Bellas","rennanbellas"],
+  ["Daniel Luzolo","manuel_daniel_oficial"]
+];
+
 /* Coordenadas (lon, lat) para o mapa da rota */
 window.PLACES = {
   haneda:{n:"Haneda",c:[139.78,35.55]}, narita:{n:"Narita",c:[140.39,35.77]}, tokyo:{n:"Tóquio",c:[139.69,35.69]}, yokohama:{n:"Yokohama",c:[139.64,35.44]},
@@ -176,3 +189,29 @@ window.CREDITOS = [
 "page": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg"
 }
 ];
+
+/* Modelos de HTML usados pelo site e por scripts/prerender.mjs (que grava o resultado no index.html,
+   para buscadores e IAs lerem o conteúdo sem precisar rodar JavaScript). */
+(function () {
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const initials = (n) => n.split(/\s+/).filter((w) => w.length > 2 || /^[A-ZÁ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  const IGI = '<svg class="igi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
+  const ARROW = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+  window.crewHTML = () => window.PRELETORES.map(([n, ig]) => {
+    const inner = `<span class="av" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>${ig ? '@' + ig : 'Preletor'}</small></span>`;
+    return ig
+      ? `<li class="has-ig"><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">${inner}<span class="sr-only"> (Instagram, abre em nova aba)</span>${IGI}</a></li>`
+      : `<li>${inner}</li>`;
+  }).join('\n');
+
+  window.daysHTML = () => window.ROTEIRO.map((d, i) => `<a class="day" href="#cronograma" data-day="${i}" data-cursor="ver dia">
+      <div class="day-img"><img src="assets/img/${d.imgs[0].src}-m.webp" srcset="assets/img/${d.imgs[0].src}-m.webp 800w, assets/img/${d.imgs[0].src}-l.webp 1600w" sizes="(max-width:980px) 80vw, 420px" alt="${d.imgs[0].cap}" loading="lazy" decoding="async" draggable="false"></div>
+      <span class="day-n" aria-hidden="true">${pad2(i + 1)}</span>
+      <div class="day-in">
+        <span class="mono">${d.wd.slice(0, 3)} · ${d.date}</span>
+        <div><h3>${d.city}</h3><p>${d.sub}</p><span class="mono go">Ver horários →</span></div>
+      </div></a>`).join('\n') +
+    `\n<div class="day-end"><b>Tudo <em>dia a dia.</em></b><a class="btn btn-lg" href="#cronograma" data-magnetic>Abrir cronograma
+      ${ARROW}</a></div>`;
+})();

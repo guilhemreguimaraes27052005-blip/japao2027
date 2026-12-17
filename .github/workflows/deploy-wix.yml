@@ -1,10 +1,9 @@
 name: Deploy no Wix
 
-# Publica o site no Wix Headless a cada push na main.
-# Também pode ser disparado manualmente na aba Actions ("Run workflow").
+# O site no ar é servido pelo GitHub Pages (inscricaojapaoexp2027.com.br).
+# Este deploy no Wix agora é só manual (aba Actions > "Run workflow"),
+# porque falhava a cada push por falta do segredo WIX_API_KEY.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

@@ -5,7 +5,8 @@
   "description": "Site Japão 2027 · Experiência VIP",
   "scripts": {
     "dev": "python3 -m http.server 8080",
-    "build": "rm -rf dist && mkdir dist && cp index.html dist/ && rsync -a --exclude '.DS_Store' assets dist/",
+    "prerender": "node scripts/prerender.mjs",
+    "build": "npm run prerender && rm -rf dist && mkdir dist && cp index.html 404.html politica-de-privacidade.html termos-de-uso.html robots.txt sitemap.xml llms.txt site.webmanifest favicon.ico dist/ && rsync -a --exclude '.DS_Store' assets dist/",
     "preview": "npm run build && wix preview",
     "release": "npm run build && wix release"
   },
