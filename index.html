@@ -66,6 +66,12 @@
 <!-- ============ CURSOR ============ -->
 <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
 
+<!-- ============ AJUDA DE ROLAGEM (seta fixa) ============ -->
+<button class="scroll-help" id="scrollHelp" type="button" aria-label="Rolar a página para baixo">
+  <span class="sh-txt" id="scrollHelpTxt">Role para baixo</span>
+  <span class="sh-btn"><svg class="sh-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</button>
+
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <a href="#top" class="brand" data-magnetic><i></i>JAPÃO <span class="mute-n">2027</span></a>
@@ -217,7 +223,7 @@
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></div><!--/prerender:days--></div>
     <div class="wrap tour-foot">
       <div class="tour-prog"><i id="tourProg"></i></div>
-      <span class="mono mute" id="tourHint">Role para percorrer os 8 dias</span>
+      <span class="mono tour-hint" id="tourHint"><span id="tourHintTxt">Role para baixo para ver os 8 dias</span><b class="th-arr" aria-hidden="true">→</b></span>
     </div>
   </div>
 </section>
@@ -445,14 +451,12 @@
   </div>
   <footer class="foot">
     <div class="support"><span class="mono">Apoio</span><img src="assets/urus.png" alt="URUS Global"></div>
-    <button type="button" class="mono credits-btn" id="creditsBtn" aria-expanded="false" aria-controls="credits">Créditos das fotos</button>
     <a class="mono" href="#top">Voltar ao topo ↑</a>
     <div class="legal mono">
       <span>© 2026 Japão 2027 · Experiência VIP. Todos os direitos reservados.</span>
       <nav aria-label="Páginas institucionais"><a href="politica-de-privacidade.html">Política de Privacidade</a><a href="termos-de-uso.html">Termos de Uso</a><a href="https://wa.me/5511962063344" target="_blank" rel="noopener">Contato</a></nav>
     </div>
   </footer>
-  <div class="credits wrap" id="credits" hidden><ul id="creditsList"></ul></div>
 </section>
 </main>
 

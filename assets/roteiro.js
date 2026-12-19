@@ -81,6 +81,12 @@ window.PLACES = {
 /* Créditos das fotos (Wikimedia Commons, licenças livres) */
 window.CREDITOS = [
 {
+"lugar": "Gabriela Rocha",
+"autor": "Prefeitura de Olinda",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Festival_Alterna_Olinda_2020_-_41.jpg"
+},
+{
 "lugar": "Shibuya",
 "autor": "Celuici",
 "lic": "CC BY-SA 3.0",

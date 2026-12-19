@@ -322,14 +322,6 @@ body.nav-shown .daybar{top:var(--navh)}
 .reveal-cap em{color:var(--red);display:block}
 @media (max-width:700px){.reveal img{object-position:50% 0%}.reveal-cap{flex-direction:column;align-items:flex-start;justify-content:flex-end}.reveal-cap p{text-align:left;font-size:11vw}}
 
-/* créditos */
-.credits-btn{all:unset;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
-.credits-btn:hover{color:var(--paper)}
-.credits-btn:focus-visible{outline:2px solid var(--yellow)}
-.credits{position:relative;background:var(--ink);padding-block:24px 40px;text-align:left}
-.credits ul{list-style:none;columns:2 320px;column-gap:32px;font-size:12px;color:var(--mute)}
-.credits li{break-inside:avoid;padding:4px 0}
-.credits a{text-decoration:underline;text-underline-offset:3px}
 
 /* cursor esticado pela velocidade */
 .cursor-ring{transform-origin:center}
@@ -520,3 +512,25 @@ body.nav-shown .daybar{top:var(--navh)}
 .faq details[open] summary i::after{rotate:0deg}
 .faq summary:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
 .faq details p{color:var(--mute);max-width:68ch;font-size:clamp(15px,1.2vw,18px);padding:0 0 28px}
+
+/* ============ SETA DE ROLAGEM ============ */
+.scroll-cue{display:none!important}
+.scroll-help{position:fixed;right:var(--pad);bottom:clamp(18px,3vw,32px);z-index:120;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border:0;border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:opacity .4s,transform .5s var(--ease),visibility .4s}
+.scroll-help.is-off{opacity:0;visibility:hidden;transform:translateY(20px);pointer-events:none}
+.scroll-help .sh-btn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--yellow)}
+.scroll-help .sh-ic{animation:sh-down 1.6s var(--ease) infinite;transition:rotate .4s var(--ease)}
+.scroll-help.is-side .sh-ic{rotate:-90deg;animation-name:sh-side}
+.scroll-help:hover .sh-btn{background:var(--red);color:#fff}
+.scroll-help:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@keyframes sh-down{0%,100%{translate:0 -3px}50%{translate:0 4px}}
+@keyframes sh-side{0%,100%{translate:-3px 0}50%{translate:5px 0}}
+@media (max-width:600px){.scroll-help{font-size:11px;padding-left:16px;gap:10px}.scroll-help .sh-btn{width:44px;height:44px}.scroll-help.is-side .sh-txt{max-width:46vw}}
+.tour-hint{display:inline-flex;align-items:center;gap:12px;color:var(--yellow);font-size:13px}
+.tour-hint .th-arr{display:inline-block;font-size:22px;line-height:1;font-family:var(--wide);animation:th-arr 1.4s var(--ease) infinite}
+@keyframes th-arr{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.scroll-help .sh-ic,.tour-hint .th-arr{animation:none}}
+/* a seta fixa não cobre os dados do topo nem o aviso do roteiro */
+.tour-hint{order:-1}
+@media (min-width:701px){.hero-meta{padding-right:calc(var(--pad) + 190px)}}
+@media (max-width:700px){.hero-meta{padding-bottom:86px}}
+@media (max-width:600px){.scroll-help.is-compact{padding-left:6px}.scroll-help.is-compact .sh-txt{display:none}}

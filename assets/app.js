@@ -40,13 +40,6 @@
   const srcs = Array.from({ length: 24 }, (_, i) => `assets/p/${pad2(i + 1)}.jpg`);
   const pics = srcs.map((src) => `<div class="pic"><img src="${src}" alt="" loading="lazy" decoding="async"></div>`).join('');
   $('#strip').innerHTML = pics + pics;
-  // créditos das fotos
-  const CR = window.CREDITOS || [];
-  $('#creditsList').innerHTML = CR.map((c) => `<li>${c.lugar}: <a href="${c.page}" target="_blank" rel="noopener">${c.autor || 'Wikimedia Commons'}</a> · ${c.lic}</li>`).join('');
-  $('#creditsBtn').addEventListener('click', (e) => {
-    const box = $('#credits'), open = box.hidden; box.hidden = !open; e.currentTarget.setAttribute('aria-expanded', open);
-    window.ScrollTrigger && ScrollTrigger.refresh();
-  });
 
   // cards do roteiro
   const days = $('#days');
@@ -93,6 +86,37 @@
     lastY = y;
   }
   addEventListener('scroll', onScrollNav, { passive: true });
+
+  /* ================= SETA DE ROLAGEM (para quem não percebe que a página continua) =================
+     Fica fixa no canto, mostra para onde ir e, ao tocar, desce a página um pouco.
+     No roteiro do computador, a rolagem faz os dias passarem para o lado: a seta e o texto mudam. */
+  const help = $('#scrollHelp'), helpTxt = $('#scrollHelpTxt');
+  let helpMode = '', typing = false;
+  function updateHelp() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const st = window.__tourST;
+    const inTour = !!(st && st.isActive && st.progress < 0.97);
+    const end = scrollY > max - innerHeight * 0.5;               // perto do fim: some
+    const busy = typing || document.documentElement.classList.contains('lenis-stopped') || !!$('#loader');
+    help.classList.toggle('is-off', end || busy);
+    help.classList.toggle('is-compact', scrollY > innerHeight * 0.5); // no celular, depois do topo, só o círculo com a seta
+    const mode = inTour ? 'tour' : 'down';
+    if (mode !== helpMode) {
+      helpMode = mode;
+      help.classList.toggle('is-side', inTour);
+      helpTxt.textContent = inTour ? 'Continue rolando: os dias passam para o lado' : 'Role para baixo';
+    }
+  }
+  addEventListener('scroll', updateHelp, { passive: true });
+  addEventListener('resize', updateHelp);
+  setInterval(updateHelp, 700); // cobre o fim da abertura e a trava do menu
+  help.addEventListener('click', () => {
+    const to = scrollY + innerHeight * 0.8;
+    if (lenis) lenis.scrollTo(to, { duration: 1.2 }); else scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  // com o teclado do celular aberto, a seta não atrapalha o formulário
+  document.addEventListener('focusin', (e) => { if (e.target.matches('input,select,textarea')) { typing = true; updateHelp(); } });
+  document.addEventListener('focusout', () => { typing = false; updateHelp(); });
 
   const burger = $('#burger'), menu = $('#menu');
   function closeMenu() {
@@ -492,11 +516,13 @@
       gsap.from($('.day-in', d), { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: d, containerAnimation: tw, start: 'left 85%', once: true } });
     });
     gsap.from('.day', { yPercent: 25, rotate: 4, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '#days', start: 'top 85%', once: true } });
-    $('#tourHint').textContent = 'Role para percorrer os 8 dias';
+    window.__tourST = tw.scrollTrigger;
+    $('#tourHintTxt').textContent = 'Role para baixo para ver os 8 dias';
   });
   mm.add('(max-width: 980px), (prefers-reduced-motion: reduce)', () => {
     tour.classList.add('is-native');
-    $('#tourHint').textContent = 'Arraste para ver os 8 dias';
+    window.__tourST = null;
+    $('#tourHintTxt').textContent = 'Arraste os cartões para o lado';
     const onS = () => gsap.set('#tourProg', { scaleX: days.scrollLeft / Math.max(1, days.scrollWidth - days.clientWidth) });
     days.addEventListener('scroll', onS, { passive: true });
     gsap.from('.day', { x: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '#days', start: 'top 90%', once: true } });
