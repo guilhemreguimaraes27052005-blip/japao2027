@@ -17,7 +17,7 @@ window.ROTEIRO = [
 
   { stop:"Show", date:"24/04", wd:"Sábado", city:"Show de Gabriela Rocha", sub:"Nagoya · evento para pastores e empresários",
     route:["tokyo","nagoya","minokamo"],
-    imgs:[{src:"gabriela",cap:"Gabriela Rocha"}],
+    imgs:[{src:"gabriela-show",cap:"Gabriela Rocha"}],
     items:[["06h00","Saída de Tóquio"],["10h30–12h00","Chegada estimada a Nagoya"],["Horário a definir","Show de Gabriela Rocha em Nagoya, no evento para pastores e empresários"],["Após evento","Traslado para Minokamo"],["19h00–21h00","Jantar com o prefeito e atividade cultural"],["Após jantar","Pernoite no Marriott, Minokamo"]],
     hl:"Show de Gabriela Rocha no dia 24. Horário ainda a definir.",
     note:"Experiência cultural (monge budista ou cerimônia do chá) e o formato com o jantar dependem de confirmação." },
